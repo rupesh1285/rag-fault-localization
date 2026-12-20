@@ -1,7 +1,7 @@
 """Is an answer right? Checked by rule, not by another model."""
 import re
 
-from .guard import refused
+from .guard import MARK, refused
 
 
 def flat(text):
@@ -15,7 +15,7 @@ def contains(text, phrase):
 
 def grade(answer, accepted):
     """right, wrong or refused. For an unanswerable question only refusing is right."""
-    answer = re.sub(r"\[\d+\]", "", answer)  # source marks are not answers
+    answer = MARK.sub("", answer)  # source marks are not answers
     if refused(answer) and not any(contains(answer, a) for a in accepted):
         return "refused"
     return "right" if any(contains(answer, a) for a in accepted) else "wrong"

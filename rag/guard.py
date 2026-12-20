@@ -2,6 +2,7 @@
 import re
 
 NOT_FOUND = "I could not find this in the documents."
+MARK = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")  # source marks: [2] or [2, 3]
 
 
 def has_evidence(hits, cfg):
@@ -13,7 +14,7 @@ def has_evidence(hits, cfg):
 def facts(answer):
     """Things a reader could copy and be hurt by: code names, flags and numbers."""
     text = re.sub(r"```.*?(```|$)", "", answer, flags=re.S)  # example code may use made-up names
-    text = re.sub(r"\[\d+\]", "", text)  # source marks
+    text = MARK.sub("", text)
     text = re.sub(r"(?m)^\s*\d+\.\s", "", text)  # list numbers
     names = re.findall(r"`([^`\n]+)`", text)
     names += re.findall(r"\b[A-Za-z]+_\w+\b|\b[A-Z][a-z0-9]+[A-Z]\w+\b", text)  # snake_case, CamelCase
@@ -33,7 +34,7 @@ def unsupported(answer, hits, question=""):
 
 def cited(answer, hits):
     """Source numbers used in the answer, and those that do not exist."""
-    marks = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer)})
+    marks = sorted({int(n) for m in MARK.findall(answer) for n in re.findall(r"\d+", m)})
     return [n for n in marks if 1 <= n <= len(hits)], [n for n in marks if not 1 <= n <= len(hits)]
 
 

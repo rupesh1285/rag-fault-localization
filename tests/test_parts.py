@@ -75,3 +75,5 @@ def test_guard_needs_evidence_and_real_sources():
     assert not has_evidence(hits("x", -11), Config())
     assert not has_evidence([], Config())
     assert cited("a [1], b [7]", hits("x")) == ([1], [7])
+    assert cited("a [1, 7]", hits("x")) == ([1], [7])
+    assert unsupported("It is x [1, 7].", hits("x")) == []
