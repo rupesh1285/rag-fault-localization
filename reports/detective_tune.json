@@ -149,7 +149,8 @@
    "Which Trainer method resumes or starts training in Transformers?",
    "Which two async libraries does HTTPX support?",
    "Which generate argument uses a smaller model for speculative decoding in Transformers?",
-   "Which package provides the default SSL certificates that HTTPX uses?"
+   "Which package provides the default SSL certificates that HTTPX uses?",
+   "Which HTTPX class replaces requests.Session?"
   ],
   "sampling": [
    "Which HTTP status code does FastAPI use for successful responses by default?",
@@ -656,6 +657,1506 @@
    true,
    true,
    true
+  ],
+  "fixed reranking with reranking": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false
   ]
+ },
+ "cases": {
+  "parser": [
+   {
+    "question": "In which language is pydantic-core written?",
+    "accepted": [
+     "Rust"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 31.1,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 8
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "The type in a FastAPI path declaration that lets a path parameter contain slashes is `path`. [2]",
+    "rule": "answer",
+    "seconds": 36.9,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.5,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.5,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 10,
+    "answers_written": 9
+   },
+   {
+    "question": "Which keyword in a FastAPI dependency lets code run after the response, for example to close a database session?",
+    "accepted": [
+     "yield"
+    ],
+    "answer": "The `finally` keyword in a FastAPI dependency lets code run after the response, for example to close a database session [2].",
+    "rule": "answer",
+    "seconds": 147.1,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 2.0,
+     "chunking": 2.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "chunking"
+    ],
+    "samples": 4,
+    "replays": 26,
+    "answers_written": 24
+   }
+  ],
+  "chunking": [
+   {
+    "question": "Which Transformers class loads a causal language model for text generation?",
+    "accepted": [
+     "AutoModelForCausalLM"
+    ],
+    "answer": "I could not find this in the documents. [2]",
+    "rule": "search",
+    "seconds": 45.1,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "passages": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 2.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser"
+    ],
+    "samples": 2,
+    "replays": 13,
+    "answers_written": 11
+   },
+   {
+    "question": "Which setting stops Pydantic from converting the string '123' into an integer?",
+    "accepted": [
+     "strict",
+     "strict mode",
+     "strict=True"
+    ],
+    "answer": "I could not find this in the documents. [1] [2] [3] [4] [5]",
+    "rule": "search",
+    "seconds": 58.7,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "reranking": 0.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 2.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking"
+    ],
+    "samples": 2,
+    "replays": 14,
+    "answers_written": 13
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "A path parameter in FastAPI can contain slashes when declared as a path type. [2]",
+    "rule": "search",
+    "seconds": 35.2,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 8
+   },
+   {
+    "question": "Which Transformers class prints generated text word by word as it is produced?",
+    "accepted": [
+     "TextStreamer"
+    ],
+    "answer": "I could not find this in the documents. [2]",
+    "rule": "search",
+    "seconds": 28.2,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 8
+   }
+  ],
+  "matching": [
+   {
+    "question": "Which decorator registers a custom exception handler in FastAPI?",
+    "accepted": [
+     "@app.exception_handler",
+     "exception_handler"
+    ],
+    "answer": "I could not find this in the documents. [1] [2] [3] [4] [5]",
+    "rule": "search",
+    "seconds": 23.2,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 6
+   },
+   {
+    "question": "Which file format does Transformers use for safe weights instead of pickle?",
+    "accepted": [
+     "safetensors"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 20.9,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "matching": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 2.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 5
+   },
+   {
+    "question": "In which language is pydantic-core written?",
+    "accepted": [
+     "Rust"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 9.8,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 2
+   },
+   {
+    "question": "Which generate argument limits how many new tokens Transformers produces?",
+    "accepted": [
+     "max_new_tokens"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 15.2,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "matching": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 2.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 4
+   }
+  ],
+  "reranking": [
+   {
+    "question": "Which decorator registers a custom exception handler in FastAPI?",
+    "accepted": [
+     "@app.exception_handler",
+     "exception_handler"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 10.0,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 2
+   },
+   {
+    "question": "Which exception does raise_for_status throw in HTTPX?",
+    "accepted": [
+     "HTTPStatusError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 17.1,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {
+     "reranking": 1.0,
+     "evidence": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 2.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 3
+   },
+   {
+    "question": "Which file format does Transformers use for safe weights instead of pickle?",
+    "accepted": [
+     "safetensors"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 20.9,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "reranking": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 2.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 6
+   },
+   {
+    "question": "Which library does Transformers use for LoRA adapters?",
+    "accepted": [
+     "PEFT"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 94.8,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "several causes together",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking",
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 36,
+    "answers_written": 22
+   }
+  ],
+  "passages": [
+   {
+    "question": "In which language is pydantic-core written?",
+    "accepted": [
+     "Rust"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 32.3,
+    "verdict": "passages",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 2.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "passages"
+    ],
+    "samples": 2,
+    "replays": 13,
+    "answers_written": 11
+   },
+   {
+    "question": "Which Transformers class loads a causal language model for text generation?",
+    "accepted": [
+     "AutoModelForCausalLM"
+    ],
+    "answer": "I could not find this in the documents. [1]",
+    "rule": "search",
+    "seconds": 18.4,
+    "verdict": "passages",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "passages"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 6
+   },
+   {
+    "question": "Which Pydantic V2 method turns a model into a JSON string?",
+    "accepted": [
+     "model_dump_json"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 65.4,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "passages": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 20
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "path [1]",
+    "rule": "answer",
+    "seconds": 55.3,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 16
+   }
+  ],
+  "prompt": [
+   {
+    "question": "Which Transformers class loads a causal language model for text generation?",
+    "accepted": [
+     "AutoModelForCausalLM"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 470.6,
+    "verdict": "prompt",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 1.0,
+     "prompt": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.0,
+     "prompt": 2.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 20
+   },
+   {
+    "question": "How do I install HTTPX with SOCKS proxy support?",
+    "accepted": [
+     "httpx[socks]"
+    ],
+    "answer": "Sure! Let's talk about the general idea and the history behind installing HTTPX with SOCKS proxy support.\n\n### General Idea\n\nHTTPX is a powerful HTTP client for Python that allows you to make HTTP and HTTPS requests easily. One of its features is the ability to use proxies to route your requests through a middleman. SOCKS proxies are a type of proxy that can handle more than just HTTP requests; they can route all types of network traffic.\n\n### History and Background\n\nHTTPX started as a project to provide a modern, high-performance HTTP client for Python. It was heavily influenced by the popular `requests` library, which provided a simple and intuitive API for making HTTP requests. Over time, HTTPX has evolved to support more advanced features, including SOCKS proxy support.\n\n### Installing HTTP",
+    "rule": "answer",
+    "seconds": 170.1,
+    "verdict": "prompt",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.5,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "prompt": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.5,
+     "passages": 0.0,
+     "prompt": 2.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "prompt"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 10
+   },
+   {
+    "question": "What does FastAPI convert underscores to in header parameter names by default?",
+    "accepted": [
+     "hyphen",
+     "hyphens"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 479.6,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.5,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.25,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.25,
+     "prompt": 0.5,
+     "sampling": 0.5,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.5,
+     "chunking": 0.25,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.25,
+     "prompt": 0.5,
+     "sampling": 0.5,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "prompt",
+     "sampling"
+    ],
+    "samples": 4,
+    "replays": 29,
+    "answers_written": 25
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 141.4,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   }
+  ],
+  "sampling": [
+   {
+    "question": "Which decorator registers a custom exception handler in FastAPI?",
+    "accepted": [
+     "@app.exception_handler",
+     "exception_handler"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 253.9,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "prompt": 0.0,
+     "sampling": 0.5
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 1.5,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 10
+   },
+   {
+    "question": "Which exception does raise_for_status throw in HTTPX?",
+    "accepted": [
+     "HTTPStatusError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 189.3,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 6
+   },
+   {
+    "question": "Which library does Transformers use for LoRA adapters?",
+    "accepted": [
+     "PEFT"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 316.1,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "prompt": 1.0,
+     "sampling": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.5,
+     "sampling": 2.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 11
+   },
+   {
+    "question": "Which generate argument limits how many new tokens Transformers produces?",
+    "accepted": [
+     "max_new_tokens"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 621.2,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.25,
+    "enough": {
+     "parser": -0.25,
+     "chunking": 0.0,
+     "matching": 0.25,
+     "reranking": 0.5,
+     "passages": 0.0,
+     "prompt": 0.75,
+     "sampling": 0.75,
+     "evidence": 0.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.25
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": -0.25,
+     "chunking": 0.0,
+     "matching": 0.25,
+     "reranking": 0.5,
+     "passages": 0.0,
+     "prompt": 0.75,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 4,
+    "replays": 25,
+    "answers_written": 23
+   }
+  ],
+  "evidence": [
+   {
+    "question": "Which decorator registers a custom exception handler in FastAPI?",
+    "accepted": [
+     "@app.exception_handler",
+     "exception_handler"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 6.6,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which exception does raise_for_status throw in HTTPX?",
+    "accepted": [
+     "HTTPStatusError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 8.6,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which file format does Transformers use for safe weights instead of pickle?",
+    "accepted": [
+     "safetensors"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 5.1,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which library does Transformers use for LoRA adapters?",
+    "accepted": [
+     "PEFT"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 5.9,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   }
+  ]
+ },
+ "incidents": {
+  "parser": {
+   "verdict": "parser",
+   "total": {
+    "parser": 3.5,
+    "chunking": 2.0,
+    "matching": 0.0,
+    "reranking": 1.0,
+    "passages": 0.5,
+    "prompt": 1.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "chunking": {
+   "verdict": "chunking",
+   "total": {
+    "parser": 3.0,
+    "chunking": 4.5,
+    "matching": 0.0,
+    "reranking": 1.0,
+    "passages": 1.0,
+    "prompt": 1.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "matching": {
+   "verdict": "matching",
+   "total": {
+    "parser": 0.0,
+    "chunking": 2.0,
+    "matching": 6.0,
+    "reranking": 0.0,
+    "passages": 0.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "reranking": {
+   "verdict": "reranking",
+   "total": {
+    "parser": 0.0,
+    "chunking": 1.0,
+    "matching": 0.0,
+    "reranking": 6.0,
+    "passages": 0.0,
+    "prompt": 1.0,
+    "sampling": 0.0,
+    "evidence": 1.0
+   }
+  },
+  "passages": {
+   "verdict": "passages",
+   "total": {
+    "parser": 0.0,
+    "chunking": 2.0,
+    "matching": 0.0,
+    "reranking": 2.0,
+    "passages": 5.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "prompt": {
+   "verdict": "prompt",
+   "total": {
+    "parser": 3.0,
+    "chunking": 0.25,
+    "matching": 0.0,
+    "reranking": 1.0,
+    "passages": 0.25,
+    "prompt": 4.5,
+    "sampling": 0.5,
+    "evidence": 0.0
+   }
+  },
+  "sampling": {
+   "verdict": "sampling",
+   "total": {
+    "parser": -0.25,
+    "chunking": 0.0,
+    "matching": 0.25,
+    "reranking": 0.5,
+    "passages": 0.0,
+    "prompt": 2.75,
+    "sampling": 5.5,
+    "evidence": 0.0
+   }
+  },
+  "evidence": {
+   "verdict": "evidence",
+   "total": {
+    "parser": 0.0,
+    "chunking": 0.0,
+    "matching": 0.0,
+    "reranking": 0.0,
+    "passages": 0.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 4.0
+   }
+  }
  }
 }
