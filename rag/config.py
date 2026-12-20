@@ -16,7 +16,7 @@ class Config:
     chunk_words: int = 180
     matcher: str = "both"  # meaning, words, both
     candidates: int = 30  # how many chunks each search hands to the reranker
-    rerank: str = "full"  # full, none
+    rerank: str = "full"  # full, score (keeps the search order), none
     top_passages: int = 5
     writer: str = "qwen2.5-7b"
     prompt: str = "grounded"

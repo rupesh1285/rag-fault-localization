@@ -98,6 +98,19 @@ def test_detective_prefers_the_needed_part(monkeypatch):
     assert d.investigate("q", ["yes"], Config(parser="lossy"))["verdict"] == "parser"
 
 
+def test_detective_names_both_when_level(monkeypatch):
+    d = fake_world(monkeypatch, lambda c: c.parser == "plain" or c.prompt == "cite")
+    r = d.investigate("q", ["yes"], Config(parser="lossy"))
+    assert r["kind"] == "one of several" and r["suspects"] == ["parser", "prompt"]
+
+
+def test_scoring_spare_keeps_the_guard_working():
+    from rag.suspects import FAULTS, SUSPECTS, swap
+    strict = Config(**FAULTS["evidence"])
+    assert swap(strict, ["reranking"]).rerank != "none"  # "none" would also switch the guard off
+    assert swap(strict, [n for n in SUSPECTS if n != "evidence"]).min_relevance == strict.min_relevance
+
+
 def test_detective_sees_two_causes_and_admits_doubt(monkeypatch):
     d = fake_world(monkeypatch, lambda c: c.parser == "plain" and c.prompt == "cite")
     r = d.investigate("q", ["yes"], Config(parser="lossy", prompt="loose"))

@@ -3,7 +3,8 @@
     python -m scripts.experiment tune 4      at most 4 wrong answers for each fault
     python -m scripts.experiment final 10
 
-Fixed before the final run: a case is a question the normal system answers right and the broken one does not.
+Fixed before the final run: a case is a question the normal system answers right and the broken one does not,
+twice in a row. If the second run differs from the first, both are kept under "unrepeated".
 Questions are split in two halves by position: cases come from the first half, fixes are proved on the second.
 Progress is saved after every case, so the run can be stopped and continued.
 """
@@ -76,6 +77,14 @@ for fault, change in FAULTS.items():
         if grade(record["answer"], q["answers"]) == "right":
             state["survived"][fault].append(q["question"])
             continue
+        again = run(q, cfg)
+        if again["tokens"] != record["tokens"] or again["answer"] != record["answer"]:
+            keep = lambda r: dict(answer=r["answer"], draft=r["draft"], guard=r["guard"], prompt=r["prompt"], relevance=[h.get("relevance") for h in r["search"]])
+            state.setdefault("unrepeated", []).append(dict(fault=fault, question=q["question"], first=keep(record), second=keep(again)))
+        if grade(again["answer"], q["answers"]) == "right":
+            state["survived"][fault].append(q["question"])
+            save()
+            continue
         t = time.time()
         report = investigate(q["question"], q["answers"], cfg)
         cases.append(dict(question=q["question"], accepted=q["answers"], answer=record["answer"], rule=simple_rule(q, cfg, record), seconds=round(time.time() - t, 1), **report))
@@ -92,7 +101,10 @@ for fault, change in FAULTS.items():
 
 cases = [(f, c) for f, cs in state["cases"].items() for c in cs]
 stage = lambda f: SUSPECTS[f][0]
+print("named or level with the named", sum(f in c["suspects"] for f, c in cases), "| one clear cause", sum(c["kind"] == "one cause" for _, c in cases),
+      "of which exact", sum(c["kind"] == "one cause" and c["verdict"] == f for f, c in cases))
 print("exact setting", sum(c["verdict"] == f for f, c in cases), "stage", sum(c["stage"] == stage(f) for f, c in cases),
       "rule stage", sum(c["rule"] == stage(f) for f, c in cases), "of", len(cases), "| incidents", sum(state["incidents"][f]["verdict"] == f for f in state["incidents"]), "of", len(state["incidents"]),
       "| mean replays", round(sum(c["replays"] for _, c in cases) / len(cases), 1), "| seconds per case", round(sum(c["seconds"] for _, c in cases) / len(cases)))
+print("wrong answers that did not repeat exactly", len(state.get("unrepeated", [])))
 print("normal system on the second half", accuracy("normal", base, second))

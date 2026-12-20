@@ -18,7 +18,7 @@ SPARES = {
     "parser": dict(parser="plain"),
     "chunking": dict(chunker="windows", chunk_words=220),
     "matching": dict(matcher="meaning"),
-    "reranking": dict(rerank="none"),
+    "reranking": dict(rerank="score"),
     "passages": dict(top_passages=8),
     "prompt": dict(prompt="cite"),
     "sampling": dict(temperature=0.0, top_k=0, top_p=1.0),

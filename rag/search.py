@@ -102,7 +102,8 @@ class Index:
             scores = relevance(question, texts)
             for h, s in zip(out, scores):
                 h["relevance"] = round(float(s), 3)
-            out.sort(key=lambda h: -h["relevance"])
+            if cfg.rerank != "score":  # "score" keeps the search order, but the guard still gets its score
+                out.sort(key=lambda h: -h["relevance"])
         return out[:cfg.top_passages]
 
     def _weak(self, vector, limit, dims=8):
