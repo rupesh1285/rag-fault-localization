@@ -1,0 +1,30 @@
+{
+  "fastapi": {
+    "repo": "fastapi/fastapi",
+    "tag": "0.168.3",
+    "licence": "MIT",
+    "pages": 126,
+    "sha256": "589bfaeb5844f996656204d17725c3ab84dbac20e6f5134407b00dedba6d9218"
+  },
+  "pydantic": {
+    "repo": "pydantic/pydantic",
+    "tag": "v2.14.4",
+    "licence": "MIT",
+    "pages": 51,
+    "sha256": "f0a2711019753a9c984801a9bcea1dc79e6eb68ec8c22b0fb99e808815bb06df"
+  },
+  "httpx": {
+    "repo": "encode/httpx",
+    "tag": "0.29.0",
+    "licence": "BSD-3-Clause",
+    "pages": 20,
+    "sha256": "b2796abdc741b4a082e973998a3b703655eb3a85d8250f8cf00e6cfde73795c7"
+  },
+  "transformers": {
+    "repo": "huggingface/transformers",
+    "tag": "v5.27.1",
+    "licence": "Apache-2.0",
+    "pages": 192,
+    "sha256": "ba74f8769e02a35635620b2c518ca4d1db0d2961bd7d598ab0a2fc3d3a033058"
+  }
+}
