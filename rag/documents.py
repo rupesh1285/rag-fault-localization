@@ -1,4 +1,5 @@
 """Stage 1: read the markdown pages and cut them into passages."""
+import random
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,7 +40,7 @@ def clean(text):
     return re.sub(r"\n\s*\n+", "\n\n", text).strip()
 
 
-def read_page(path, page):
+def read_page(path, page, clean=clean):
     """Split a page at its headings. Headings inside code blocks do not count."""
     sections, trail, lines, in_code = [], [], [], False
 
@@ -63,8 +64,8 @@ def read_page(path, page):
     return sections
 
 
-def read_all(docs=DOCS):
-    return [s for p in sorted(docs.rglob("*.md")) for s in read_page(p, p.relative_to(docs).as_posix())]
+def read_all(docs=DOCS, clean=clean):
+    return [s for p in sorted(docs.rglob("*.md")) for s in read_page(p, p.relative_to(docs).as_posix(), clean)]
 
 
 def blocks(text):
@@ -135,9 +136,25 @@ def chunk_windows(sections, size):
     return out
 
 
-PARSERS = {"markdown": lambda sections: sections}
+def read_plain():
+    """A second, simpler reader: keeps all markup and only drops hidden comments."""
+    return read_all(clean=lambda text: re.sub(r"<!--.*?-->", "", text, flags=re.S))
+
+
+def read_lossy():
+    """A broken reader that silently loses about a third of the paragraphs."""
+    out = []
+    for s in read_all():
+        rng = random.Random(s.page + s.heading)
+        kept = [b for b in blocks(s.text) if rng.random() > 0.35]
+        if kept:
+            out.append(Section(s.page, s.heading, "\n\n".join(kept)))
+    return out
+
+
+PARSERS = {"markdown": read_all, "plain": read_plain, "lossy": read_lossy}
 CHUNKERS = {"sections": chunk_sections, "windows": chunk_windows}
 
 
 def passages(cfg):
-    return CHUNKERS[cfg.chunker](PARSERS[cfg.parser](read_all()), cfg.chunk_words)
+    return CHUNKERS[cfg.chunker](PARSERS[cfg.parser](), cfg.chunk_words)

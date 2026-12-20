@@ -9,6 +9,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from qdrant_client import QdrantClient, models as qm
 
 from .documents import Passage, passages
@@ -77,10 +78,12 @@ class Index:
     def find(self, question, cfg):
         """Ranked hits with the reason each one was picked."""
         rankings = {}
-        if cfg.dense:
+        if cfg.matcher == "weak":
+            rankings["meaning"] = self._weak(embed([QUERY_PREFIX + question])[0], cfg.candidates)
+        if cfg.matcher in ("meaning", "both"):
             vector = embed([QUERY_PREFIX + question])[0].tolist()
             rankings["meaning"] = self._query(vector, "meaning", cfg.candidates)
-        if cfg.keywords:
+        if cfg.matcher in ("words", "both"):
             counts = Counter(term_id(w) for w in words(question))
             query = qm.SparseVector(indices=list(counts), values=[float(v) for v in counts.values()])
             rankings["words"] = self._query(query, "words", cfg.candidates)
@@ -92,12 +95,24 @@ class Index:
                 hit["ranks"][name] = rank
         order = sorted(hits, key=lambda i: (-fused[i], i))[:cfg.candidates]
         out = [hits[i] | dict(fused=round(fused[i], 5)) for i in order]
-        if cfg.rerank and out:
-            scores = relevance(question, [h["passage"].full() for h in out])
+        if cfg.rerank != "none" and out:
+            texts = [h["passage"].full() for h in out]
+            if cfg.rerank == "cut":  # a broken reranker that sees only the first words
+                texts = [" ".join(t.split()[:8]) for t in texts]
+            scores = relevance(question, texts)
             for h, s in zip(out, scores):
                 h["relevance"] = round(float(s), 3)
             out.sort(key=lambda h: -h["relevance"])
         return out[:cfg.top_passages]
+
+    def _weak(self, vector, limit, dims=8):
+        """A broken meaning search: embeddings cut to a few numbers."""
+        if not hasattr(self, "_cut"):
+            points = self.db.scroll("docs", limit=self.size, with_vectors=["meaning"], with_payload=True)[0]
+            cut = np.array([p.vector["meaning"][:dims] for p in points])
+            self._cut = points, cut / np.linalg.norm(cut, axis=1, keepdims=True)
+        points, cut = self._cut
+        return [points[i] for i in np.argsort(-(cut @ vector[:dims]), kind="stable")[:limit]]
 
     def _query(self, query, using, limit):
         return self.db.query_points("docs", query=query, using=using, limit=limit, with_payload=True).points

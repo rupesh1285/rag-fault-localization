@@ -3,7 +3,7 @@ from dataclasses import asdict, dataclass, fields, replace
 
 STAGES = {  # stage -> its settings; the detective swaps these
     "document": ("parser", "chunker", "chunk_words"),
-    "search": ("dense", "keywords", "candidates", "rerank", "top_passages"),
+    "search": ("matcher", "candidates", "rerank", "top_passages"),
     "answer": ("writer", "prompt", "temperature", "top_k", "top_p", "max_tokens", "seed"),
     "guard": ("min_relevance", "check_sources"),
 }
@@ -14,10 +14,9 @@ class Config:
     parser: str = "markdown"
     chunker: str = "sections"
     chunk_words: int = 180
-    dense: bool = True
-    keywords: bool = True
+    matcher: str = "both"  # meaning, words, both
     candidates: int = 30  # how many chunks each search hands to the reranker
-    rerank: bool = True
+    rerank: str = "full"  # full, none
     top_passages: int = 5
     writer: str = "qwen2.5-7b"
     prompt: str = "grounded"

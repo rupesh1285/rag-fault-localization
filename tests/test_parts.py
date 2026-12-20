@@ -77,3 +77,38 @@ def test_guard_needs_evidence_and_real_sources():
     assert cited("a [1], b [7]", hits("x")) == ([1], [7])
     assert cited("a [1, 7]", hits("x")) == ([1], [7])
     assert unsupported("It is x [1, 7].", hits("x")) == []
+
+
+def fake_world(monkeypatch, works):
+    """Replace the pipeline: `works(cfg)` says whether the answer is right."""
+    from rag import detective
+    monkeypatch.setattr(detective, "answer", lambda q, cfg, samples, memory: [dict(answer="yes" if works(cfg) else "no")] * samples)
+    return detective
+
+
+def test_detective_finds_one_cause(monkeypatch):
+    d = fake_world(monkeypatch, lambda c: c.top_passages > 1)
+    r = d.investigate("q", ["yes"], Config(top_passages=1))
+    assert (r["verdict"], r["kind"], r["replays"]) == ("passages", "one cause", 9)
+
+
+def test_detective_prefers_the_needed_part(monkeypatch):
+    # More passages also help, but only a new parser is enough when everything else is replaced
+    d = fake_world(monkeypatch, lambda c: c.parser == "plain" or (c.top_passages == 8 and c.matcher == "both"))
+    assert d.investigate("q", ["yes"], Config(parser="lossy"))["verdict"] == "parser"
+
+
+def test_detective_sees_two_causes_and_admits_doubt(monkeypatch):
+    d = fake_world(monkeypatch, lambda c: c.parser == "plain" and c.prompt == "cite")
+    r = d.investigate("q", ["yes"], Config(parser="lossy", prompt="loose"))
+    assert r["kind"] == "several causes together" and {n for n, v in r["needed"].items() if v >= 0.5} == {"parser", "prompt"}
+    d = fake_world(monkeypatch, lambda c: False)
+    assert d.investigate("q", ["yes"], Config())["verdict"] is None
+
+
+def test_faults_and_spares_differ_from_normal():
+    from rag.suspects import FAULTS, SPARES, SUSPECTS
+    normal = Config()
+    for n, (_, owned) in SUSPECTS.items():
+        assert set(FAULTS[n]) | set(SPARES[n]) <= set(owned)
+        assert normal.but(**FAULTS[n]) != normal != normal.but(**SPARES[n]) and FAULTS[n] != SPARES[n]

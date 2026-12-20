@@ -25,8 +25,8 @@ def holds(hit, q):
 
 if "--search" in rest:
     index_for(cfg)
-    for name, c in {"meaning only": dict(keywords=False, rerank=False), "words only": dict(dense=False, rerank=False),
-                    "both": dict(rerank=False), "both + reranker": {}}.items():
+    for name, c in {"meaning only": dict(matcher="meaning", rerank="none"), "words only": dict(matcher="words", rerank="none"),
+                    "both": dict(rerank="none"), "both + reranker": {}}.items():
         c = cfg.but(**c)
         ranks = [next((i for i, h in enumerate(index_for(c).find(q["question"], c), 1) if holds(h, q)), 0) for q in asked]
         print(f"{name:16} in top {c.top_passages}: {sum(r > 0 for r in ranks)}/{len(asked)}  first: {sum(r == 1 for r in ranks)}")
