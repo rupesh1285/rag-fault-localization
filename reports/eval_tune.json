@@ -1,0 +1,1306 @@
+{
+ "summary": {
+  "split": "tune",
+  "changes": {},
+  "answerable": 58,
+  "right": 51,
+  "grades": {
+   "refused": 3,
+   "right": 51,
+   "wrong": 4
+  },
+  "before_guard": {
+   "refused": 1,
+   "right": 53,
+   "wrong": 4
+  },
+  "unanswerable": 10,
+  "refused": 10,
+  "refused_before_guard": 10,
+  "with_source": 51,
+  "seconds_per_question": 2.9
+ },
+ "rows": [
+  {
+   "library": "fastapi",
+   "question": "Which URL path shows the ReDoc documentation of a FastAPI app by default?",
+   "answers": [
+    "/redoc"
+   ],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents. [2]",
+   "draft": "I could not find this in the documents. [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 31.079
+  },
+  {
+   "library": "fastapi",
+   "question": "Which library provides the web parts that FastAPI is built on?",
+   "answers": [
+    "Starlette"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "Starlette provides the web parts that FastAPI is built on. [3]",
+   "draft": "Starlette provides the web parts that FastAPI is built on. [3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": true,
+   "seconds": 2.251
+  },
+  {
+   "library": "fastapi",
+   "question": "Which decorator registers a custom exception handler in FastAPI?",
+   "answers": [
+    "@app.exception_handler",
+    "exception_handler"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The decorator that registers a custom exception handler in FastAPI is `@app.exception_handler`. [1]",
+   "draft": "The decorator that registers a custom exception handler in FastAPI is `@app.exception_handler`. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 3.048
+  },
+  {
+   "library": "fastapi",
+   "question": "Which FastAPI class helps split path operations into several files?",
+   "answers": [
+    "APIRouter"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `APIRouter` class helps split path operations into several files [2].",
+   "draft": "The `APIRouter` class helps split path operations into several files [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 2.057
+  },
+  {
+   "library": "fastapi",
+   "question": "Which attribute of a FastAPI app replaces a dependency with another one during tests?",
+   "answers": [
+    "dependency_overrides"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `app.dependency_overrides` attribute of a FastAPI app replaces a dependency with another one during tests [1].",
+   "draft": "The `app.dependency_overrides` attribute of a FastAPI app replaces a dependency with another one during tests [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.9979999999999998
+  },
+  {
+   "library": "fastapi",
+   "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+   "answers": [
+    ":path"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "A path parameter containing slashes is declared using the `:path` convertor [1].",
+   "draft": "A path parameter containing slashes is declared using the `:path` convertor [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.278
+  },
+  {
+   "library": "fastapi",
+   "question": "Which numeric validation in FastAPI means greater than or equal?",
+   "answers": [
+    "ge"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "ge [2]",
+   "draft": "ge [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.242
+  },
+  {
+   "library": "fastapi",
+   "question": "Which HTTP status code does FastAPI use for successful responses by default?",
+   "answers": [
+    "200"
+   ],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "right",
+   "answer": "I could not find this in the documents.",
+   "draft": "FastAPI uses the HTTP status code `200 OK` for successful responses by default [2].",
+   "unsupported": [
+    "200 OK"
+   ],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 2.655
+  },
+  {
+   "library": "fastapi",
+   "question": "Which command runs a FastAPI app in production mode?",
+   "answers": [
+    "fastapi run"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The command that runs a FastAPI app in production mode is `fastapi run`. [1]",
+   "draft": "The command that runs a FastAPI app in production mode is `fastapi run`. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 3.051
+  },
+  {
+   "library": "fastapi",
+   "question": "Which FastAPI option tells the app about a path prefix that a proxy strips?",
+   "answers": [
+    "root_path",
+    "--root-path"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The FastAPI option that tells the app about a path prefix that a proxy strips is `--root-path`. [4] [5]",
+   "draft": "The FastAPI option that tells the app about a path prefix that a proxy strips is `--root-path`. [4] [5]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    4,
+    5
+   ],
+   "found": true,
+   "seconds": 3.359
+  },
+  {
+   "library": "fastapi",
+   "question": "Which FastAPI security class reads a bearer token from the Authorization header?",
+   "answers": [
+    "OAuth2PasswordBearer"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The FastAPI security class that reads a bearer token from the Authorization header is `OAuth2PasswordBearer` [4].",
+   "draft": "The FastAPI security class that reads a bearer token from the Authorization header is `OAuth2PasswordBearer` [4].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    4
+   ],
+   "found": true,
+   "seconds": 2.87
+  },
+  {
+   "library": "fastapi",
+   "question": "Which FastAPI function converts a Pydantic model into data that can be stored as JSON?",
+   "answers": [
+    "jsonable_encoder"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The FastAPI function that converts a Pydantic model into data that can be stored as JSON is `jsonable_encoder` [4].",
+   "draft": "The FastAPI function that converts a Pydantic model into data that can be stored as JSON is `jsonable_encoder` [4].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    4
+   ],
+   "found": true,
+   "seconds": 3.2769999999999997
+  },
+  {
+   "library": "fastapi",
+   "question": "What does FastAPI convert underscores to in header parameter names by default?",
+   "answers": [
+    "hyphen",
+    "hyphens"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "FastAPI converts underscores to hyphens in header parameter names by default [1].",
+   "draft": "FastAPI converts underscores to hyphens in header parameter names by default [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.232
+  },
+  {
+   "library": "fastapi",
+   "question": "Which keyword in a FastAPI dependency lets code run after the response, for example to close a database session?",
+   "answers": [
+    "yield"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "yield [2]",
+   "draft": "yield [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.305
+  },
+  {
+   "library": "fastapi",
+   "question": "Which FastAPI response class sends a file from disk?",
+   "answers": [
+    "FileResponse"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "FileResponse [1]",
+   "draft": "FileResponse [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 1.285
+  },
+  {
+   "library": "fastapi",
+   "question": "How do I disable the Swagger UI docs of a FastAPI app?",
+   "answers": [
+    "docs_url=None",
+    "docs_url"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "To disable the Swagger UI docs of a FastAPI app, set `docs_url=None` when creating your `FastAPI` app. For example:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI(docs_url=None)\n\n@app.get(\"/users/{username}\")\nasync def read_user(username: str):\n    return {\"message\": f\"Hello {username}\"}\n```\n[3]",
+   "draft": "To disable the Swagger UI docs of a FastAPI app, set `docs_url=None` when creating your `FastAPI` app. For example:\n\n```python\nfrom fastapi import FastAPI\n\napp = FastAPI(docs_url=None)\n\n@app.get(\"/users/{username}\")\nasync def read_user(username: str):\n    return {\"message\": f\"Hello {username}\"}\n```\n[3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": true,
+   "seconds": 7.532
+  },
+  {
+   "library": "fastapi",
+   "question": "How do I send one body parameter inside a key of its own name in FastAPI?",
+   "answers": [
+    "embed=True",
+    "embed"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "To send one body parameter inside a key of its own name in FastAPI, you can use the `Body(embed=True)` parameter. For example:\n\n```python\nfrom typing import Annotated\n\nfrom fastapi import Body, FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n\n@app.put(\"/items/{item_id}\")\nasync def update_item(item_id: int, item: Annotated[Item, Body(embed=True)]):\n    results = {\"item_id\": item_id, \"item\": item}\n    return results\n```\n[1]",
+   "draft": "To send one body parameter inside a key of its own name in FastAPI, you can use the `Body(embed=True)` parameter. For example:\n\n```python\nfrom typing import Annotated\n\nfrom fastapi import Body, FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n\n@app.put(\"/items/{item_id}\")\nasync def update_item(item_id: int, item: Annotated[Item, Body(embed=True)]):\n    results = {\"item_id\": item_id, \"item\": item}\n    return results\n```\n[1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 12.919
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Pydantic V2 method turns a model into a JSON string?",
+   "answers": [
+    "model_dump_json"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `model_dump_json` method turns a model into a JSON string. [2]",
+   "draft": "The `model_dump_json` method turns a model into a JSON string. [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 3.054
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Pydantic method creates a model without validation?",
+   "answers": [
+    "model_construct"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `model_construct()` method creates a model without validation. [1]",
+   "draft": "The `model_construct()` method creates a model without validation. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.4979999999999998
+  },
+  {
+   "library": "pydantic",
+   "question": "What was @validate_arguments renamed to in Pydantic V2?",
+   "answers": [
+    "validate_call"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "@validate_arguments has been renamed to @validate_call in Pydantic V2 [1].",
+   "draft": "@validate_arguments has been renamed to @validate_call in Pydantic V2 [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.9309999999999996
+  },
+  {
+   "library": "pydantic",
+   "question": "What was orm_mode renamed to in Pydantic V2?",
+   "answers": [
+    "from_attributes"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "orm_mode was renamed to `from_attributes` in Pydantic V2 [3].",
+   "draft": "orm_mode was renamed to `from_attributes` in Pydantic V2 [3].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": true,
+   "seconds": 2.6790000000000003
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Pydantic class validates types that are not models, such as a list of integers?",
+   "answers": [
+    "TypeAdapter"
+   ],
+   "split": "tune",
+   "grade": "wrong",
+   "draft_grade": "wrong",
+   "answer": "Model(BaseModel):\n    x: list[int] [1]",
+   "draft": "Model(BaseModel):\n    x: list[int] [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": false,
+   "seconds": 2.35
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Field argument creates a default value with a function in Pydantic?",
+   "answers": [
+    "default_factory"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The Field argument that creates a default value with a function in Pydantic is `default_factory`. [2]",
+   "draft": "The Field argument that creates a default value with a function in Pydantic is `default_factory`. [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 2.925
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Field argument makes a Pydantic field read-only after creation?",
+   "answers": [
+    "frozen",
+    "frozen=True"
+   ],
+   "split": "tune",
+   "grade": "wrong",
+   "draft_grade": "wrong",
+   "answer": "The `init_var` argument makes a Pydantic field read-only after creation. [3]",
+   "draft": "The `init_var` argument makes a Pydantic field read-only after creation. [3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": false,
+   "seconds": 2.7279999999999998
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Pydantic decorator includes a property in the serialized output?",
+   "answers": [
+    "computed_field"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `@computed_field` decorator includes a property in the serialized output [2].",
+   "draft": "The `@computed_field` decorator includes a property in the serialized output [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 2.4419999999999997
+  },
+  {
+   "library": "pydantic",
+   "question": "Which mode does Pydantic use by default to validate unions?",
+   "answers": [
+    "smart"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "Pydantic uses smart mode by default to validate unions [1].",
+   "draft": "Pydantic uses smart mode by default to validate unions [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.157
+  },
+  {
+   "library": "pydantic",
+   "question": "In which language is pydantic-core written?",
+   "answers": [
+    "Rust"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "Pydantic-core is written in Rust [4].",
+   "draft": "Pydantic-core is written in Rust [4].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    4
+   ],
+   "found": true,
+   "seconds": 1.687
+  },
+  {
+   "library": "pydantic",
+   "question": "Which class generates aliases for all fields of a Pydantic model?",
+   "answers": [
+    "AliasGenerator",
+    "alias_generator"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `AliasGenerator` class generates aliases for all fields of a Pydantic model.\n\n[3]",
+   "draft": "The `AliasGenerator` class generates aliases for all fields of a Pydantic model.\n\n[3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": true,
+   "seconds": 2.676
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Pydantic class looks up a value inside nested data for an alias?",
+   "answers": [
+    "AliasPath"
+   ],
+   "split": "tune",
+   "grade": "wrong",
+   "draft_grade": "wrong",
+   "answer": "The `AliasGenerator` class looks up a value inside nested data for an alias. [3]",
+   "draft": "The `AliasGenerator` class looks up a value inside nested data for an alias. [3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": false,
+   "seconds": 2.946
+  },
+  {
+   "library": "pydantic",
+   "question": "Which method rebuilds a Pydantic model after a forward reference becomes available?",
+   "answers": [
+    "model_rebuild"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The method that rebuilds a Pydantic model after a forward reference becomes available is `model_rebuild()` [2].",
+   "draft": "The method that rebuilds a Pydantic model after a forward reference becomes available is `model_rebuild()` [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 3.21
+  },
+  {
+   "library": "pydantic",
+   "question": "Which setting stops Pydantic from converting the string '123' into an integer?",
+   "answers": [
+    "strict",
+    "strict mode",
+    "strict=True"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "Strict mode stops Pydantic from converting the string '123' into an integer [1].",
+   "draft": "Strict mode stops Pydantic from converting the string '123' into an integer [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.984
+  },
+  {
+   "library": "pydantic",
+   "question": "Which Pydantic attribute contains the fields that were explicitly set?",
+   "answers": [
+    "model_fields_set"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "model_fields_set [2]",
+   "draft": "model_fields_set [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.64
+  },
+  {
+   "library": "pydantic",
+   "question": "How do I declare a private attribute with a default factory in Pydantic?",
+   "answers": [
+    "PrivateAttr"
+   ],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "right",
+   "answer": "I could not find this in the documents.",
+   "draft": "```python\nfrom pydantic import PrivateAttr\n\nclass MyModel(BaseModel):\n    _my_private_attribute: str = PrivateAttr(default_factory=lambda: \"default_value\")\n```\n[1]",
+   "unsupported": [
+    "MyModel",
+    "default_value"
+   ],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 4.423
+  },
+  {
+   "library": "httpx",
+   "question": "What is the default timeout for network inactivity in HTTPX?",
+   "answers": [
+    "5 seconds",
+    "five seconds",
+    "5"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The default timeout for network inactivity in HTTPX is five seconds. [2]",
+   "draft": "The default timeout for network inactivity in HTTPX is five seconds. [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.966
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX class replaces requests.Session?",
+   "answers": [
+    "httpx.Client",
+    "Client"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "httpx.Client replaces requests.Session [1].",
+   "draft": "httpx.Client replaces requests.Session [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 1.293
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX exception is raised when a connection cannot be made in time?",
+   "answers": [
+    "ConnectTimeout"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `ConnectTimeout` exception is raised when a connection cannot be made in time. [1]",
+   "draft": "The `ConnectTimeout` exception is raised when a connection cannot be made in time. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.515
+  },
+  {
+   "library": "httpx",
+   "question": "Which exception does raise_for_status throw in HTTPX?",
+   "answers": [
+    "HTTPStatusError"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code [2].",
+   "draft": "The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 3.695
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX option enables HTTP/2?",
+   "answers": [
+    "http2=True",
+    "http2"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "To enable HTTP/2 in HTTPX, use the `http2=True` option when creating a client. [1]",
+   "draft": "To enable HTTP/2 in HTTPX, use the `http2=True` option when creating a client. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.912
+  },
+  {
+   "library": "httpx",
+   "question": "How do I install HTTPX with SOCKS proxy support?",
+   "answers": [
+    "httpx[socks]"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "To install HTTPX with SOCKS proxy support, use the following command:\n\n```shell\n$ pip install httpx[socks]\n```\n\n[2]",
+   "draft": "To install HTTPX with SOCKS proxy support, use the following command:\n\n```shell\n$ pip install httpx[socks]\n```\n\n[2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 3.628
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX class sets the maximum number of connections?",
+   "answers": [
+    "Limits"
+   ],
+   "split": "tune",
+   "grade": "wrong",
+   "draft_grade": "wrong",
+   "answer": "The `Client` class sets the maximum number of connections. [4] [1]",
+   "draft": "The `Client` class sets the maximum number of connections. [4] [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1,
+    4
+   ],
+   "found": true,
+   "seconds": 2.645
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX transport sends requests directly to an ASGI app?",
+   "answers": [
+    "ASGITransport"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `httpx.ASGITransport` sends requests directly to an ASGI app. [4]",
+   "draft": "The `httpx.ASGITransport` sends requests directly to an ASGI app. [4]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    4
+   ],
+   "found": true,
+   "seconds": 2.544
+  },
+  {
+   "library": "httpx",
+   "question": "Which two async libraries does HTTPX support?",
+   "answers": [
+    "trio"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "HTTPX supports `asyncio` and `trio` as async libraries. [1] [3]",
+   "draft": "HTTPX supports `asyncio` and `trio` as async libraries. [1] [3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1,
+    3
+   ],
+   "found": true,
+   "seconds": 2.4960000000000004
+  },
+  {
+   "library": "httpx",
+   "question": "Which package provides the default SSL certificates that HTTPX uses?",
+   "answers": [
+    "certifi"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The default SSL certificates that HTTPX uses are provided by the `certifi` package [1].",
+   "draft": "The default SSL certificates that HTTPX uses are provided by the `certifi` package [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.396
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX class provides digest authentication?",
+   "answers": [
+    "DigestAuth"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "httpx.DigestAuth provides digest authentication [2].",
+   "draft": "httpx.DigestAuth provides digest authentication [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.845
+  },
+  {
+   "library": "httpx",
+   "question": "Which HTTPX class reads usernames and passwords from a .netrc file?",
+   "answers": [
+    "NetRCAuth"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `NetRCAuth()` class reads usernames and passwords from a .netrc file.[1]",
+   "draft": "The `NetRCAuth()` class reads usernames and passwords from a .netrc file.[1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.744
+  },
+  {
+   "library": "transformers",
+   "question": "Which Transformers class loads a causal language model for text generation?",
+   "answers": [
+    "AutoModelForCausalLM"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "AutoModelForCausalLM loads a causal language model for text generation. [4] [5]",
+   "draft": "AutoModelForCausalLM loads a causal language model for text generation. [4] [5]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    4,
+    5
+   ],
+   "found": true,
+   "seconds": 2.827
+  },
+  {
+   "library": "transformers",
+   "question": "Which Transformers class holds the training hyperparameters?",
+   "answers": [
+    "TrainingArguments"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "TrainingArguments [3]",
+   "draft": "TrainingArguments [3]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    3
+   ],
+   "found": true,
+   "seconds": 1.513
+  },
+  {
+   "library": "transformers",
+   "question": "Which environment variable makes Transformers use only cached files?",
+   "answers": [
+    "HF_HUB_OFFLINE"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "HF_HUB_OFFLINE=1 [2]",
+   "draft": "HF_HUB_OFFLINE=1 [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.66
+  },
+  {
+   "library": "transformers",
+   "question": "Which generate argument turns on sampling in Transformers?",
+   "answers": [
+    "do_sample",
+    "do_sample=True"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "do_sample=True [2]",
+   "draft": "do_sample=True [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.607
+  },
+  {
+   "library": "transformers",
+   "question": "Which generate argument limits how many new tokens Transformers produces?",
+   "answers": [
+    "max_new_tokens"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `max_new_tokens` argument limits how many new tokens Transformers produces. [1]",
+   "draft": "The `max_new_tokens` argument limits how many new tokens Transformers produces. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.616
+  },
+  {
+   "library": "transformers",
+   "question": "On which side should inputs be padded for text generation with Transformers LLMs?",
+   "answers": [
+    "left"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "Inputs should be padded to the left [1].",
+   "draft": "Inputs should be padded to the left [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 1.9260000000000002
+  },
+  {
+   "library": "transformers",
+   "question": "Which Transformers class prints generated text word by word as it is produced?",
+   "answers": [
+    "TextStreamer"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `TextStreamer` class prints generated text word by word as it is produced [2].",
+   "draft": "The `TextStreamer` class prints generated text word by word as it is produced [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 2.4899999999999998
+  },
+  {
+   "library": "transformers",
+   "question": "Which data type did the QLoRA paper introduce for 4-bit weights, available in bitsandbytes?",
+   "answers": [
+    "nf4"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "NF4 is a 4-bit data type from the QLoRA paper, adapted for weights initialized from a normal distribution [1].",
+   "draft": "NF4 is a 4-bit data type from the QLoRA paper, adapted for weights initialized from a normal distribution [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 3.049
+  },
+  {
+   "library": "transformers",
+   "question": "Which generate argument uses a smaller model for speculative decoding in Transformers?",
+   "answers": [
+    "assistant_model"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The `assistant_model` argument uses a smaller model for speculative decoding in Transformers [1].",
+   "draft": "The `assistant_model` argument uses a smaller model for speculative decoding in Transformers [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.577
+  },
+  {
+   "library": "transformers",
+   "question": "Which library does Transformers use for LoRA adapters?",
+   "answers": [
+    "PEFT"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The library used by Transformers for LoRA adapters is PEFT. [1]",
+   "draft": "The library used by Transformers for LoRA adapters is PEFT. [1]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 2.279
+  },
+  {
+   "library": "transformers",
+   "question": "Which file format does Transformers use for safe weights instead of pickle?",
+   "answers": [
+    "safetensors"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "safetensors file format [2].",
+   "draft": "safetensors file format [2].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 1.7990000000000002
+  },
+  {
+   "library": "transformers",
+   "question": "Which argument selects the attention implementation when loading a Transformers model?",
+   "answers": [
+    "attn_implementation"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "attn_implementation [1].",
+   "draft": "attn_implementation [1].",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1
+   ],
+   "found": true,
+   "seconds": 1.621
+  },
+  {
+   "library": "transformers",
+   "question": "Which Trainer method resumes or starts training in Transformers?",
+   "answers": [
+    "train"
+   ],
+   "split": "tune",
+   "grade": "right",
+   "draft_grade": "right",
+   "answer": "The method to resume or start training in Transformers is `trainer.train()`. [2]",
+   "draft": "The method to resume or start training in Transformers is `trainer.train()`. [2]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    2
+   ],
+   "found": true,
+   "seconds": 2.613
+  },
+  {
+   "library": null,
+   "question": "What is the default port of Redis?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.29
+  },
+  {
+   "library": null,
+   "question": "How do I center a div with CSS grid?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.297
+  },
+  {
+   "library": null,
+   "question": "How do I define a reducer in Redux Toolkit?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.316
+  },
+  {
+   "library": null,
+   "question": "Which Kubernetes object stores passwords?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.292
+  },
+  {
+   "library": null,
+   "question": "How do I read a CSV file with pandas?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.326
+  },
+  {
+   "library": null,
+   "question": "How do I schedule a job with Celery beat?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.288
+  },
+  {
+   "library": null,
+   "question": "Which Spring annotation marks a REST controller?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.308
+  },
+  {
+   "library": null,
+   "question": "How do I connect HTTPX to a Bluetooth printer?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.328
+  },
+  {
+   "library": null,
+   "question": "Which FastAPI function sends an SMS message?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents. [1] [2] [3] [4] [5]",
+   "draft": "I could not find this in the documents. [1] [2] [3] [4] [5]",
+   "unsupported": [],
+   "evidence": true,
+   "sources": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "found": false,
+   "seconds": 3.3160000000000003
+  },
+  {
+   "library": null,
+   "question": "What is the maximum number of users allowed by the HTTPX licence?",
+   "answers": [],
+   "split": "tune",
+   "grade": "refused",
+   "draft_grade": "refused",
+   "answer": "I could not find this in the documents.",
+   "draft": "I could not find this in the documents.",
+   "unsupported": [],
+   "evidence": false,
+   "sources": [],
+   "found": false,
+   "seconds": 0.339
+  }
+ ]
+}

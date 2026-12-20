@@ -4,7 +4,7 @@ from dataclasses import asdict, dataclass, fields, replace
 STAGES = {  # stage -> its settings; the detective swaps these
     "document": ("parser", "chunker", "chunk_words"),
     "search": ("dense", "keywords", "candidates", "rerank", "top_passages"),
-    "answer": ("prompt", "temperature", "top_k", "top_p", "max_tokens", "seed"),
+    "answer": ("writer", "prompt", "temperature", "top_k", "top_p", "max_tokens", "seed"),
     "guard": ("min_relevance", "check_sources"),
 }
 
@@ -19,13 +19,14 @@ class Config:
     candidates: int = 30  # how many chunks each search hands to the reranker
     rerank: bool = True
     top_passages: int = 5
+    writer: str = "qwen2.5-7b"
     prompt: str = "grounded"
     temperature: float = 0.2
     top_k: int = 40
     top_p: float = 0.9
     max_tokens: int = 160
     seed: int = 0
-    min_relevance: float = -8.0  # reranker score below which nothing counts as evidence
+    min_relevance: float = 1.0  # best reranker score needed to answer; chosen on the tuning questions
     check_sources: bool = True
 
     def but(self, **changes):

@@ -1,0 +1,140 @@
+# library | question | accepted answers, separated by ;;
+fastapi | Which parameter of a FastAPI path operation decorator sets the HTTP status code of the response? | status_code
+fastapi | Which URL path shows the Swagger UI docs of a FastAPI app by default? | /docs
+fastapi | Which URL path shows the ReDoc documentation of a FastAPI app by default? | /redoc
+fastapi | At which URL does FastAPI serve the generated OpenAPI schema by default? | /openapi.json
+fastapi | Which library provides the web parts that FastAPI is built on? | Starlette
+fastapi | Which package must be installed to receive form data in FastAPI? | python-multipart
+fastapi | Which FastAPI class should I use to receive large uploaded files without keeping everything in memory? | UploadFile
+fastapi | Which exception do I raise in FastAPI to return an HTTP error to the client? | HTTPException
+fastapi | Which exception does FastAPI raise internally when a request contains invalid data? | RequestValidationError
+fastapi | Which decorator registers a custom exception handler in FastAPI? | @app.exception_handler ;; exception_handler
+fastapi | Which FastAPI class runs a task after the response has been sent? | BackgroundTasks
+fastapi | Which FastAPI class helps split path operations into several files? | APIRouter
+fastapi | Which FastAPI method adds the routes of an APIRouter to the main app? | include_router
+fastapi | Which FastAPI middleware class allows requests from other origins in a browser? | CORSMiddleware
+fastapi | Which attribute of a FastAPI app replaces a dependency with another one during tests? | dependency_overrides
+fastapi | Which class is used to send requests to a FastAPI app inside pytest tests? | TestClient
+fastapi | How do I tell FastAPI to leave values that were not set out of the response? | response_model_exclude_unset
+fastapi | Which FastAPI setting hides a single path operation from the OpenAPI docs? | include_in_schema
+fastapi | How do I mark a FastAPI path operation as outdated in the docs without removing it? | deprecated
+fastapi | Which type in a FastAPI path declaration lets a path parameter contain slashes? | :path
+fastapi | Which numeric validation in FastAPI means greater than or equal? | ge
+fastapi | Which HTTP status code does FastAPI use for successful responses by default? | 200
+fastapi | Which FastAPI parameter handles startup and shutdown logic with one context manager? | lifespan
+fastapi | Which command runs a FastAPI app in development mode with auto-reload? | fastapi dev
+fastapi | Which command runs a FastAPI app in production mode? | fastapi run
+fastapi | Which FastAPI option tells the app about a path prefix that a proxy strips? | root_path ;; --root-path
+fastapi | Which FastAPI security class reads a bearer token from the Authorization header? | OAuth2PasswordBearer
+fastapi | Which FastAPI class receives the username and password as form data in the OAuth2 password flow? | OAuth2PasswordRequestForm
+fastapi | Which FastAPI class provides simple username and password login through HTTP Basic? | HTTPBasic
+fastapi | Which function should compare secrets in FastAPI to protect against timing attacks? | compare_digest
+fastapi | Which FastAPI function converts a Pydantic model into data that can be stored as JSON? | jsonable_encoder
+fastapi | What does FastAPI convert underscores to in header parameter names by default? | hyphen ;; hyphens
+fastapi | Which FastAPI method mounts a separate application under a path? | mount ;; app.mount
+fastapi | Which class serves static files from a folder in a FastAPI app? | StaticFiles
+fastapi | Which FastAPI decorator defines a WebSocket endpoint? | @app.websocket ;; websocket
+fastapi | Which exception is raised in FastAPI when a WebSocket client disconnects? | WebSocketDisconnect
+fastapi | Which template engine do the FastAPI docs use for HTML pages? | Jinja2
+fastapi | Which keyword in a FastAPI dependency lets code run after the response, for example to close a database session? | yield
+fastapi | Which FastAPI response class sends a file from disk? | FileResponse
+fastapi | Which FastAPI response class redirects the client to another URL? | RedirectResponse
+fastapi | How do I disable the Swagger UI docs of a FastAPI app? | docs_url=None ;; docs_url
+fastapi | How do I send one body parameter inside a key of its own name in FastAPI? | embed=True ;; embed
+pydantic | Which Pydantic V2 method validates a Python dictionary and creates a model? | model_validate
+pydantic | Which Pydantic V2 method turns a model into a dictionary? | model_dump
+pydantic | Which Pydantic V2 method turns a model into a JSON string? | model_dump_json
+pydantic | Which Pydantic V2 method validates a JSON string directly? | model_validate_json
+pydantic | Which Pydantic method creates a model without validation? | model_construct
+pydantic | Which Pydantic method returns the JSON schema of a model? | model_json_schema
+pydantic | Which Pydantic method copies a model and can change some fields? | model_copy
+pydantic | What replaced the @validator decorator in Pydantic V2? | field_validator
+pydantic | What replaced the @root_validator decorator in Pydantic V2? | model_validator
+pydantic | What was @validate_arguments renamed to in Pydantic V2? | validate_call
+pydantic | What was orm_mode renamed to in Pydantic V2? | from_attributes
+pydantic | What was allow_population_by_field_name renamed to in Pydantic V2? | populate_by_name ;; validate_by_name
+pydantic | Into which package was BaseSettings moved in Pydantic V2? | pydantic-settings
+pydantic | Which tool helps to migrate code from Pydantic V1 to V2 automatically? | bump-pydantic
+pydantic | Which Pydantic class validates types that are not models, such as a list of integers? | TypeAdapter
+pydantic | Which Pydantic class do I use for a model whose value is a single type, replacing __root__? | RootModel
+pydantic | What happens to extra fields in a Pydantic model by default? | ignore ;; ignored
+pydantic | Which value of the extra setting makes Pydantic raise an error for unknown fields? | forbid
+pydantic | Which Pydantic configuration validates values when an attribute is assigned? | validate_assignment
+pydantic | Which Field argument creates a default value with a function in Pydantic? | default_factory
+pydantic | Which Field argument makes a Pydantic field read-only after creation? | frozen ;; frozen=True
+pydantic | Which Pydantic decorator includes a property in the serialized output? | computed_field
+pydantic | Which Field argument tells Pydantic which field chooses the model in a union? | discriminator
+pydantic | Which mode does Pydantic use by default to validate unions? | smart
+pydantic | In which language is pydantic-core written? | Rust
+pydantic | Which Pydantic type hides passwords when a model is printed? | SecretStr
+pydantic | Which class generates aliases for all fields of a Pydantic model? | AliasGenerator ;; alias_generator
+pydantic | Which Pydantic class looks up a value inside nested data for an alias? | AliasPath
+pydantic | Which exception does Pydantic raise when data is not valid? | ValidationError
+pydantic | Which built-in exceptions should my code raise inside a Pydantic validator? | ValueError
+pydantic | Which Pydantic validators run before its own internal parsing of the value? | Before ;; mode='before'
+pydantic | Which Pydantic decorator customises how one field is serialized? | field_serializer
+pydantic | Which Pydantic function creates a model class at runtime? | create_model
+pydantic | Which Pydantic base class can be subclassed to create generic models together with BaseModel? | Generic ;; typing.Generic
+pydantic | Which method rebuilds a Pydantic model after a forward reference becomes available? | model_rebuild
+pydantic | Which setting stops Pydantic from converting the string '123' into an integer? | strict ;; strict mode ;; strict=True
+pydantic | Which Pydantic attribute contains the fields that were explicitly set? | model_fields_set
+pydantic | How do I declare a private attribute with a default factory in Pydantic? | PrivateAttr
+httpx | Does HTTPX follow redirects by default? | not follow ;; no
+httpx | Which HTTPX argument turns on following redirects? | follow_redirects ;; follow_redirects=True
+httpx | What is the default timeout for network inactivity in HTTPX? | 5 seconds ;; five seconds ;; 5
+httpx | How do I disable timeouts completely in HTTPX? | timeout=None ;; None
+httpx | Which HTTPX class replaces requests.Session? | httpx.Client ;; Client
+httpx | Which HTTPX class sends asynchronous requests? | AsyncClient
+httpx | Which HTTPX exception is raised when a connection cannot be made in time? | ConnectTimeout
+httpx | Which HTTPX exception is raised when no connection from the pool is free in time? | PoolTimeout
+httpx | Which method raises an exception for 4xx and 5xx responses in HTTPX? | raise_for_status
+httpx | Which exception does raise_for_status throw in HTTPX? | HTTPStatusError
+httpx | Which HTTPX option enables HTTP/2? | http2=True ;; http2
+httpx | How do I install HTTPX with HTTP/2 support? | httpx[http2]
+httpx | How do I install HTTPX with SOCKS proxy support? | httpx[socks]
+httpx | Which HTTPX class sets the maximum number of connections? | Limits
+httpx | What is the default maximum number of connections in the HTTPX pool? | 100
+httpx | How many keep-alive connections does HTTPX allow by default? | 20
+httpx | Which HTTPX transport calls a WSGI app directly without a network? | WSGITransport
+httpx | Which HTTPX transport sends requests directly to an ASGI app? | ASGITransport
+httpx | Which HTTPX transport returns fake responses for tests? | MockTransport
+httpx | Which HTTPX client option adds a common prefix to all request URLs? | base_url
+httpx | Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY? | trust_env=False ;; trust_env
+httpx | Which two event hooks does an HTTPX client support? | request
+httpx | Which HTTPX argument sends JSON data in a POST request? | json
+httpx | Which method streams a large response line by line in HTTPX? | iter_lines
+httpx | Which two async libraries does HTTPX support? | trio
+httpx | Which package provides the default SSL certificates that HTTPX uses? | certifi
+httpx | Which HTTPX class provides digest authentication? | DigestAuth
+httpx | Which HTTPX class reads usernames and passwords from a .netrc file? | NetRCAuth
+transformers | Which Transformers function creates a ready-to-use inference object for a task? | pipeline
+transformers | Which Transformers class loads the right tokenizer for a checkpoint? | AutoTokenizer
+transformers | Which Transformers class loads a causal language model for text generation? | AutoModelForCausalLM
+transformers | Which Transformers class runs training without writing a training loop? | Trainer
+transformers | Which Transformers class holds the training hyperparameters? | TrainingArguments
+transformers | Which method uploads a Transformers model to the Hub? | push_to_hub
+transformers | Which environment variable makes Transformers use only cached files? | HF_HUB_OFFLINE
+transformers | Which argument spreads a large Transformers model over the available devices automatically? | device_map ;; device_map="auto"
+transformers | What is the default decoding strategy in Transformers generate? | greedy ;; greedy search
+transformers | Which generate argument turns on sampling in Transformers? | do_sample ;; do_sample=True
+transformers | Which generate argument limits how many new tokens Transformers produces? | max_new_tokens
+transformers | Which generate argument turns on beam search in Transformers? | num_beams
+transformers | On which side should inputs be padded for text generation with Transformers LLMs? | left
+transformers | Which tokenizer method formats chat messages for a Transformers model? | apply_chat_template
+transformers | Which apply_chat_template argument adds the tokens that start an assistant reply? | add_generation_prompt
+transformers | Which Transformers class prints generated text word by word as it is produced? | TextStreamer
+transformers | Which Transformers class configures bitsandbytes quantization? | BitsAndBytesConfig
+transformers | Which data type did the QLoRA paper introduce for 4-bit weights, available in bitsandbytes? | nf4
+transformers | Which generate argument uses a smaller model for speculative decoding in Transformers? | assistant_model
+transformers | Which training argument saves memory by recomputing activations? | gradient_checkpointing
+transformers | Which training argument simulates a larger batch by adding up gradients over several steps? | gradient_accumulation_steps
+transformers | Which library does Transformers use for LoRA adapters? | PEFT
+transformers | Which data collator pads batches dynamically for text classification in Transformers? | DataCollatorWithPadding
+transformers | Which Transformers callback stops training when a metric no longer improves? | EarlyStoppingCallback
+transformers | Which file format does Transformers use for safe weights instead of pickle? | safetensors
+transformers | Which argument allows Transformers to run custom model code from the Hub? | trust_remote_code
+transformers | Which argument selects the attention implementation when loading a Transformers model? | attn_implementation
+transformers | Which cache class does Transformers use by default during generation? | DynamicCache
+transformers | Which Transformers cache class has a fixed size so that it works with torch.compile? | StaticCache
+transformers | Which Trainer method resumes or starts training in Transformers? | train
+transformers | Which Trainer argument receives the function that calculates accuracy in Transformers? | compute_metrics

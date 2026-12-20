@@ -1,0 +1,1284 @@
+[
+ {
+  "library": "fastapi",
+  "question": "Which parameter of a FastAPI path operation decorator sets the HTTP status code of the response?",
+  "answers": [
+   "status_code"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which URL path shows the Swagger UI docs of a FastAPI app by default?",
+  "answers": [
+   "/docs"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which URL path shows the ReDoc documentation of a FastAPI app by default?",
+  "answers": [
+   "/redoc"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+  "answers": [
+   "/openapi.json"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which library provides the web parts that FastAPI is built on?",
+  "answers": [
+   "Starlette"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which package must be installed to receive form data in FastAPI?",
+  "answers": [
+   "python-multipart"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI class should I use to receive large uploaded files without keeping everything in memory?",
+  "answers": [
+   "UploadFile"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which exception do I raise in FastAPI to return an HTTP error to the client?",
+  "answers": [
+   "HTTPException"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which exception does FastAPI raise internally when a request contains invalid data?",
+  "answers": [
+   "RequestValidationError"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which decorator registers a custom exception handler in FastAPI?",
+  "answers": [
+   "@app.exception_handler",
+   "exception_handler"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI class runs a task after the response has been sent?",
+  "answers": [
+   "BackgroundTasks"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI class helps split path operations into several files?",
+  "answers": [
+   "APIRouter"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI method adds the routes of an APIRouter to the main app?",
+  "answers": [
+   "include_router"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI middleware class allows requests from other origins in a browser?",
+  "answers": [
+   "CORSMiddleware"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which attribute of a FastAPI app replaces a dependency with another one during tests?",
+  "answers": [
+   "dependency_overrides"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which class is used to send requests to a FastAPI app inside pytest tests?",
+  "answers": [
+   "TestClient"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "How do I tell FastAPI to leave values that were not set out of the response?",
+  "answers": [
+   "response_model_exclude_unset"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI setting hides a single path operation from the OpenAPI docs?",
+  "answers": [
+   "include_in_schema"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "How do I mark a FastAPI path operation as outdated in the docs without removing it?",
+  "answers": [
+   "deprecated"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+  "answers": [
+   ":path"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which numeric validation in FastAPI means greater than or equal?",
+  "answers": [
+   "ge"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which HTTP status code does FastAPI use for successful responses by default?",
+  "answers": [
+   "200"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI parameter handles startup and shutdown logic with one context manager?",
+  "answers": [
+   "lifespan"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which command runs a FastAPI app in development mode with auto-reload?",
+  "answers": [
+   "fastapi dev"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which command runs a FastAPI app in production mode?",
+  "answers": [
+   "fastapi run"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI option tells the app about a path prefix that a proxy strips?",
+  "answers": [
+   "root_path",
+   "--root-path"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI security class reads a bearer token from the Authorization header?",
+  "answers": [
+   "OAuth2PasswordBearer"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI class receives the username and password as form data in the OAuth2 password flow?",
+  "answers": [
+   "OAuth2PasswordRequestForm"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI class provides simple username and password login through HTTP Basic?",
+  "answers": [
+   "HTTPBasic"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which function should compare secrets in FastAPI to protect against timing attacks?",
+  "answers": [
+   "compare_digest"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI function converts a Pydantic model into data that can be stored as JSON?",
+  "answers": [
+   "jsonable_encoder"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "What does FastAPI convert underscores to in header parameter names by default?",
+  "answers": [
+   "hyphen",
+   "hyphens"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI method mounts a separate application under a path?",
+  "answers": [
+   "mount",
+   "app.mount"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which class serves static files from a folder in a FastAPI app?",
+  "answers": [
+   "StaticFiles"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI decorator defines a WebSocket endpoint?",
+  "answers": [
+   "@app.websocket",
+   "websocket"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which exception is raised in FastAPI when a WebSocket client disconnects?",
+  "answers": [
+   "WebSocketDisconnect"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which template engine do the FastAPI docs use for HTML pages?",
+  "answers": [
+   "Jinja2"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which keyword in a FastAPI dependency lets code run after the response, for example to close a database session?",
+  "answers": [
+   "yield"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI response class sends a file from disk?",
+  "answers": [
+   "FileResponse"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "Which FastAPI response class redirects the client to another URL?",
+  "answers": [
+   "RedirectResponse"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "fastapi",
+  "question": "How do I disable the Swagger UI docs of a FastAPI app?",
+  "answers": [
+   "docs_url=None",
+   "docs_url"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "fastapi",
+  "question": "How do I send one body parameter inside a key of its own name in FastAPI?",
+  "answers": [
+   "embed=True",
+   "embed"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic V2 method validates a Python dictionary and creates a model?",
+  "answers": [
+   "model_validate"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic V2 method turns a model into a dictionary?",
+  "answers": [
+   "model_dump"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic V2 method turns a model into a JSON string?",
+  "answers": [
+   "model_dump_json"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic V2 method validates a JSON string directly?",
+  "answers": [
+   "model_validate_json"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic method creates a model without validation?",
+  "answers": [
+   "model_construct"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic method returns the JSON schema of a model?",
+  "answers": [
+   "model_json_schema"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic method copies a model and can change some fields?",
+  "answers": [
+   "model_copy"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "What replaced the @validator decorator in Pydantic V2?",
+  "answers": [
+   "field_validator"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "What replaced the @root_validator decorator in Pydantic V2?",
+  "answers": [
+   "model_validator"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "What was @validate_arguments renamed to in Pydantic V2?",
+  "answers": [
+   "validate_call"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "What was orm_mode renamed to in Pydantic V2?",
+  "answers": [
+   "from_attributes"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "What was allow_population_by_field_name renamed to in Pydantic V2?",
+  "answers": [
+   "populate_by_name",
+   "validate_by_name"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Into which package was BaseSettings moved in Pydantic V2?",
+  "answers": [
+   "pydantic-settings"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+  "answers": [
+   "bump-pydantic"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic class validates types that are not models, such as a list of integers?",
+  "answers": [
+   "TypeAdapter"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+  "answers": [
+   "RootModel"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "What happens to extra fields in a Pydantic model by default?",
+  "answers": [
+   "ignore",
+   "ignored"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which value of the extra setting makes Pydantic raise an error for unknown fields?",
+  "answers": [
+   "forbid"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic configuration validates values when an attribute is assigned?",
+  "answers": [
+   "validate_assignment"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Field argument creates a default value with a function in Pydantic?",
+  "answers": [
+   "default_factory"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Field argument makes a Pydantic field read-only after creation?",
+  "answers": [
+   "frozen",
+   "frozen=True"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic decorator includes a property in the serialized output?",
+  "answers": [
+   "computed_field"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Field argument tells Pydantic which field chooses the model in a union?",
+  "answers": [
+   "discriminator"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which mode does Pydantic use by default to validate unions?",
+  "answers": [
+   "smart"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "In which language is pydantic-core written?",
+  "answers": [
+   "Rust"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic type hides passwords when a model is printed?",
+  "answers": [
+   "SecretStr"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which class generates aliases for all fields of a Pydantic model?",
+  "answers": [
+   "AliasGenerator",
+   "alias_generator"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic class looks up a value inside nested data for an alias?",
+  "answers": [
+   "AliasPath"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which exception does Pydantic raise when data is not valid?",
+  "answers": [
+   "ValidationError"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which built-in exceptions should my code raise inside a Pydantic validator?",
+  "answers": [
+   "ValueError"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic validators run before its own internal parsing of the value?",
+  "answers": [
+   "Before",
+   "mode='before'"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic decorator customises how one field is serialized?",
+  "answers": [
+   "field_serializer"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic function creates a model class at runtime?",
+  "answers": [
+   "create_model"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic base class can be subclassed to create generic models together with BaseModel?",
+  "answers": [
+   "Generic",
+   "typing.Generic"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which method rebuilds a Pydantic model after a forward reference becomes available?",
+  "answers": [
+   "model_rebuild"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which setting stops Pydantic from converting the string '123' into an integer?",
+  "answers": [
+   "strict",
+   "strict mode",
+   "strict=True"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "Which Pydantic attribute contains the fields that were explicitly set?",
+  "answers": [
+   "model_fields_set"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "pydantic",
+  "question": "How do I declare a private attribute with a default factory in Pydantic?",
+  "answers": [
+   "PrivateAttr"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Does HTTPX follow redirects by default?",
+  "answers": [
+   "not follow",
+   "no"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX argument turns on following redirects?",
+  "answers": [
+   "follow_redirects",
+   "follow_redirects=True"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "What is the default timeout for network inactivity in HTTPX?",
+  "answers": [
+   "5 seconds",
+   "five seconds",
+   "5"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "How do I disable timeouts completely in HTTPX?",
+  "answers": [
+   "timeout=None",
+   "None"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX class replaces requests.Session?",
+  "answers": [
+   "httpx.Client",
+   "Client"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX class sends asynchronous requests?",
+  "answers": [
+   "AsyncClient"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX exception is raised when a connection cannot be made in time?",
+  "answers": [
+   "ConnectTimeout"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX exception is raised when no connection from the pool is free in time?",
+  "answers": [
+   "PoolTimeout"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+  "answers": [
+   "raise_for_status"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which exception does raise_for_status throw in HTTPX?",
+  "answers": [
+   "HTTPStatusError"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX option enables HTTP/2?",
+  "answers": [
+   "http2=True",
+   "http2"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "How do I install HTTPX with HTTP/2 support?",
+  "answers": [
+   "httpx[http2]"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "How do I install HTTPX with SOCKS proxy support?",
+  "answers": [
+   "httpx[socks]"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX class sets the maximum number of connections?",
+  "answers": [
+   "Limits"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "What is the default maximum number of connections in the HTTPX pool?",
+  "answers": [
+   "100"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "How many keep-alive connections does HTTPX allow by default?",
+  "answers": [
+   "20"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX transport calls a WSGI app directly without a network?",
+  "answers": [
+   "WSGITransport"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX transport sends requests directly to an ASGI app?",
+  "answers": [
+   "ASGITransport"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX transport returns fake responses for tests?",
+  "answers": [
+   "MockTransport"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX client option adds a common prefix to all request URLs?",
+  "answers": [
+   "base_url"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+  "answers": [
+   "trust_env=False",
+   "trust_env"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which two event hooks does an HTTPX client support?",
+  "answers": [
+   "request"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX argument sends JSON data in a POST request?",
+  "answers": [
+   "json"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which method streams a large response line by line in HTTPX?",
+  "answers": [
+   "iter_lines"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "httpx",
+  "question": "Which two async libraries does HTTPX support?",
+  "answers": [
+   "trio"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which package provides the default SSL certificates that HTTPX uses?",
+  "answers": [
+   "certifi"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX class provides digest authentication?",
+  "answers": [
+   "DigestAuth"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "httpx",
+  "question": "Which HTTPX class reads usernames and passwords from a .netrc file?",
+  "answers": [
+   "NetRCAuth"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers function creates a ready-to-use inference object for a task?",
+  "answers": [
+   "pipeline"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers class loads the right tokenizer for a checkpoint?",
+  "answers": [
+   "AutoTokenizer"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers class loads a causal language model for text generation?",
+  "answers": [
+   "AutoModelForCausalLM"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers class runs training without writing a training loop?",
+  "answers": [
+   "Trainer"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers class holds the training hyperparameters?",
+  "answers": [
+   "TrainingArguments"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which method uploads a Transformers model to the Hub?",
+  "answers": [
+   "push_to_hub"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which environment variable makes Transformers use only cached files?",
+  "answers": [
+   "HF_HUB_OFFLINE"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which argument spreads a large Transformers model over the available devices automatically?",
+  "answers": [
+   "device_map",
+   "device_map=\"auto\""
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "What is the default decoding strategy in Transformers generate?",
+  "answers": [
+   "greedy",
+   "greedy search"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which generate argument turns on sampling in Transformers?",
+  "answers": [
+   "do_sample",
+   "do_sample=True"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which generate argument limits how many new tokens Transformers produces?",
+  "answers": [
+   "max_new_tokens"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which generate argument turns on beam search in Transformers?",
+  "answers": [
+   "num_beams"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "On which side should inputs be padded for text generation with Transformers LLMs?",
+  "answers": [
+   "left"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which tokenizer method formats chat messages for a Transformers model?",
+  "answers": [
+   "apply_chat_template"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which apply_chat_template argument adds the tokens that start an assistant reply?",
+  "answers": [
+   "add_generation_prompt"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers class prints generated text word by word as it is produced?",
+  "answers": [
+   "TextStreamer"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers class configures bitsandbytes quantization?",
+  "answers": [
+   "BitsAndBytesConfig"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which data type did the QLoRA paper introduce for 4-bit weights, available in bitsandbytes?",
+  "answers": [
+   "nf4"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which generate argument uses a smaller model for speculative decoding in Transformers?",
+  "answers": [
+   "assistant_model"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which training argument saves memory by recomputing activations?",
+  "answers": [
+   "gradient_checkpointing"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which training argument simulates a larger batch by adding up gradients over several steps?",
+  "answers": [
+   "gradient_accumulation_steps"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which library does Transformers use for LoRA adapters?",
+  "answers": [
+   "PEFT"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+  "answers": [
+   "DataCollatorWithPadding"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers callback stops training when a metric no longer improves?",
+  "answers": [
+   "EarlyStoppingCallback"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which file format does Transformers use for safe weights instead of pickle?",
+  "answers": [
+   "safetensors"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which argument allows Transformers to run custom model code from the Hub?",
+  "answers": [
+   "trust_remote_code"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which argument selects the attention implementation when loading a Transformers model?",
+  "answers": [
+   "attn_implementation"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which cache class does Transformers use by default during generation?",
+  "answers": [
+   "DynamicCache"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Transformers cache class has a fixed size so that it works with torch.compile?",
+  "answers": [
+   "StaticCache"
+  ],
+  "split": "final"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Trainer method resumes or starts training in Transformers?",
+  "answers": [
+   "train"
+  ],
+  "split": "tune"
+ },
+ {
+  "library": "transformers",
+  "question": "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+  "answers": [
+   "compute_metrics"
+  ],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I create a superuser in Django?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "Which decorator registers a route in Flask?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I reset auto-increment in MySQL?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "What is the default port of Redis?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "How do I center a div with CSS grid?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "Which command undoes the last Git commit but keeps the changes?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I define a reducer in Redux Toolkit?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "What is the time complexity of heap sort?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I set a custom domain on Vercel?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "Which Kubernetes object stores passwords?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "How do I read a CSV file with pandas?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "What does the Rust borrow checker do?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I schedule a job with Celery beat?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "Which Spring annotation marks a REST controller?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "How do I make a bar chart in matplotlib?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "What is the refund policy for FastAPI Cloud subscriptions?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How much does a Pydantic enterprise support contract cost per month?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "Who won the 2022 football World Cup?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I connect HTTPX to a Bluetooth printer?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "Which Transformers class controls a robot arm over USB?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "How do I bake sourdough bread?",
+  "answers": [],
+  "split": "final"
+ },
+ {
+  "library": null,
+  "question": "Which FastAPI function sends an SMS message?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "What is the maximum number of users allowed by the HTTPX licence?",
+  "answers": [],
+  "split": "tune"
+ },
+ {
+  "library": null,
+  "question": "How do I write a smart contract in Solidity?",
+  "answers": [],
+  "split": "final"
+ }
+]

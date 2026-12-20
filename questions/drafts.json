@@ -1,0 +1,436 @@
+[
+ {
+  "library": "fastapi",
+  "page": "fastapi/tutorial/cors.md",
+  "heading": "CORS (Cross-Origin Resource Sharing) > More info",
+  "question": "Where do most fastapi middlewares come from?",
+  "answer": "Starlette"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/tutorial/path-params.md",
+  "heading": "Path Parameters > Documentation",
+  "question": "What automatically generates interactive API documentation in FastAPI?",
+  "answer": "Swagger UI"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/deployment/https.md",
+  "heading": "About HTTPS > Proxy Forwarded Headers",
+  "question": "How can FastAPI know its public URL when behind a proxy?",
+  "answer": "X-Forwarded-Proto"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/tutorial/frontend.md",
+  "heading": "Frontend > Dependencies and Middleware",
+  "question": "What type of responses can dependencies and middleware affect in FastAPI?",
+  "answer": "frontend responses"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/tutorial/query-params.md",
+  "heading": "Query Parameters > Required query parameters",
+  "question": "How does fastapi handle required query parameters?",
+  "answer": "Field required"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/advanced/custom-response.md",
+  "heading": "Custom Response - HTML, Stream, File, others > Default response class",
+  "question": "What can you set to specify the default response class for FastAPI?",
+  "answer": "default_response_class"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/tutorial/body-nested-models.md",
+  "heading": "Body - Nested Models > Editor support everywhere",
+  "question": "What type of models does fastapi use for better editor support?",
+  "answer": "Pydantic models"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/tutorial/schema-extra-example.md",
+  "heading": "Declare Request Example Data > Technical Details > Pydantic and FastAPI `examples`",
+  "question": "When did FastAPI start adding examples to JSON Schema?",
+  "answer": "0.99.0"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/deployment/docker.md",
+  "heading": "FastAPI in Containers - Docker > HTTPS",
+  "question": "How is HTTPS typically handled for a FastAPI application in containers?",
+  "answer": "externally"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/deployment/docker.md",
+  "heading": "FastAPI in Containers - Docker > Previous Steps Before Starting and Containers > Base Docker Image",
+  "question": "What command line option can be used for multiple workers in FastAPI?",
+  "answer": "--workers"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/deployment/docker.md",
+  "heading": "FastAPI in Containers - Docker > Recap",
+  "question": "What base image might not be used for building a FastAPI container?",
+  "answer": "official Python Docker image"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/advanced/generate-clients.md",
+  "heading": "Generating SDKs > Open Source SDK Generators",
+  "question": "What version of OpenAPI does FastAPI automatically generate?",
+  "answer": "OpenAPI 3.1"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/alternatives.md",
+  "heading": "Alternatives, Inspiration and Comparisons > Previous tools > Django REST Framework",
+  "question": "What feature of Django REST Framework inspired FastAPI?",
+  "answer": "automatic API documentation"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/features.md",
+  "heading": "Features > FastAPI features > Unlimited \"plug-ins\"",
+  "question": "How many lines of code are needed to create a 'plug-in' for a FastAPI application?",
+  "answer": "2"
+ },
+ {
+  "library": "fastapi",
+  "page": "fastapi/deployment/manually.md",
+  "heading": "Run a Server Manually > Deployment Concepts",
+  "question": "What port does FastAPI run on by default?",
+  "answer": "80"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/compatibility.md",
+  "heading": "Requests Compatibility Guide > Content encoding",
+  "question": "What encoding does httpx use for str request bodies?",
+  "answer": "utf-8"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/advanced/clients.md",
+  "heading": "Request instances",
+  "question": "How can you remove a header from a request in httpx?",
+  "answer": "del request.headers[\"X-Api-Key\"]"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/advanced/proxies.md",
+  "heading": "SOCKS",
+  "question": "How do I enable SOCKS support in httpx?",
+  "answer": "pip install httpx[socks]"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/compatibility.md",
+  "heading": "Requests Compatibility Guide > Redirects",
+  "question": "How does httpx handle redirects by default?",
+  "answer": "does not follow redirects by default"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/advanced/text-encodings.md",
+  "heading": "httpx/advanced/text-encodings.md",
+  "question": "What is the default encoding used by httpx when no charset is provided?",
+  "answer": "utf-8"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/quickstart.md",
+  "heading": "QuickStart > Timeouts",
+  "question": "What is the default timeout for network inactivity in httpx?",
+  "answer": "five seconds"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/advanced/timeouts.md",
+  "heading": "Fine tuning the configuration",
+  "question": "What type of exception is raised if HTTPX is unable to connect within the specified time frame?",
+  "answer": "ConnectTimeout"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/compatibility.md",
+  "heading": "Requests Compatibility Guide > Event Hooks",
+  "question": "Can event hooks mutate requests and responses in httpx?",
+  "answer": "No"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/advanced/event-hooks.md",
+  "heading": "httpx/advanced/event-hooks.md",
+  "question": "What type of functions must be used for event hooks with httpx.AsyncClient?",
+  "answer": "async functions"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/async.md",
+  "heading": "Async Support",
+  "question": "What concurrency model is more efficient than multi-threading for HTTPX?",
+  "answer": "async"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/quickstart.md",
+  "heading": "QuickStart > Response Content",
+  "question": "What encoding will HTTPX use to decode response content if not specified?",
+  "answer": "UTF-8"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/environment_variables.md",
+  "heading": "Environment Variables",
+  "question": "How can a developer disable environment variable configuration in httpx?",
+  "answer": "trust_env=False"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/exceptions.md",
+  "heading": "Exceptions > The exception hierarchy",
+  "question": "What are the possible exceptions when handling timeouts in httpx?",
+  "answer": "TimeoutException"
+ },
+ {
+  "library": "httpx",
+  "page": "httpx/index.md",
+  "heading": "httpx/index.md",
+  "question": "What version of Python does HTTPX support?",
+  "answer": "Python 3"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/logfire.md",
+  "heading": "Pydantic Logfire > Choose how much to record",
+  "question": "What does 'all' record setting do for pydantic?",
+  "answer": "Every successful and failed validation"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/serialization.md",
+  "heading": "Field inclusion and exclusion > As parameters to the serialization methods > Excluding and including fields based on their value",
+  "question": "How does pydantic handle unset fields during serialization?",
+  "answer": "exclude_unset"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/alias.md",
+  "heading": "Alias Configuration > Runtime Settings > Serialization",
+  "question": "What is the default value of by_alias in pydantic?",
+  "answer": "False"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/why.md",
+  "heading": "Why use Pydantic Validation? > JSON Schema",
+  "question": "What can be generated for any Pydantic schema?",
+  "answer": "A JSON Schema"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/experimental.md",
+  "heading": "Experimental Features > Validation of a callable's arguments",
+  "question": "How can Pydantic validate arguments without calling the function?",
+  "answer": "generate_arguments_schema"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/why.md",
+  "heading": "Why use Pydantic Validation? > Ecosystem",
+  "question": "How many repositories on GitHub depend on Pydantic?",
+  "answer": "466,400"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/migration.md",
+  "heading": "Code transformation tool",
+  "question": "How do I install the pydantic code transformation tool?",
+  "answer": "pip install bump-pydantic"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/version-policy.md",
+  "heading": "Tagging conventions",
+  "question": "What prefix is used for pydantic tags on PyPI?",
+  "answer": "v"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/alias.md",
+  "heading": "Alias Precedence > Alias Priority",
+  "question": "What can developers set on a field to change alias behavior in Pydantic?",
+  "answer": "alias_priority"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/types.md",
+  "heading": "Custom Types > Customizing validation with `__get_pydantic_core_schema__` <a name=\"customizing_validation_with_get_pydantic_core_schema\"></a>",
+  "question": "What can I implement to tell Pydantic how to generate the pydantic-core schema?",
+  "answer": "__get_pydantic_core_schema__"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/visual_studio_code.md",
+  "heading": "Configure VS Code > Configure mypy",
+  "question": "How can I enable mypy for Pydantic in VS Code?",
+  "answer": "Check the box"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/models.md",
+  "heading": "`RootModel` and custom root types",
+  "question": "What can the root type of a pydantic root model be?",
+  "answer": "any type supported by Pydantic"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/migration.md",
+  "heading": "Migration guide > Changes to validators > `@validate_arguments` has been renamed to `@validate_call`",
+  "question": "What has the @validate_arguments decorator been renamed to in Pydantic V2?",
+  "answer": "@validate_call"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/serialization.md",
+  "heading": "Serializing data > JSON mode",
+  "question": "What exception is raised if Pydantic cannot serialize an unsupported type?",
+  "answer": "PydanticSerializationError"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/migration.md",
+  "heading": "Migration guide > Introduction of `TypeAdapter`",
+  "question": "What is the replacement for parse_obj_as and schema_of in Pydantic V2?",
+  "answer": "TypeAdapter"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/config.md",
+  "heading": "Change behaviour globally",
+  "question": "How does pydantic merge configurations in subclasses?",
+  "answer": "merged"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/mypy.md",
+  "heading": "pydantic/integrations/mypy.md",
+  "question": "What Pydantic feature improves mypy's ability to type-check code?",
+  "answer": "Pydantic-specific features"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/concepts/fields.md",
+  "heading": "Inspecting model fields",
+  "question": "How can you inspect model fields in Pydantic?",
+  "answer": "model_fields"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/aws_lambda.md",
+  "heading": "Troubleshooting > Missing `pydantic_core` module",
+  "question": "What error message indicates pydantic installed incorrectly?",
+  "answer": "no module named `pydantic_core"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/migration.md",
+  "heading": "Install Pydantic V2",
+  "question": "How do I install Pydantic V2?",
+  "answer": "pip install -U pydantic"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/mypy.md",
+  "heading": "Configuring the Plugin > `init_forbid_extra`",
+  "question": "What is the default value of Pydantic's `init_forbid_extra`?",
+  "answer": "False"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/aws_lambda.md",
+  "heading": "Installing `pydantic` for AWS Lambda functions",
+  "question": "What platform should pip use for installing pydantic?",
+  "answer": "manylinux2014_x86_64"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/migration.md",
+  "heading": "Deprecated and moved in Pydantic V2",
+  "question": "Where are Pydantic V1 tools moved to in V2?",
+  "answer": "pydantic.deprecated"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/install.md",
+  "heading": "pydantic/install.md",
+  "question": "How can I install pydantic using pip?",
+  "answer": "pip install pydantic"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/migration.md",
+  "heading": "Migration guide > Changes to config",
+  "question": "What should I use instead of `orm_mode` in Pydantic V2?",
+  "answer": "from_attributes"
+ },
+ {
+  "library": "pydantic",
+  "page": "pydantic/integrations/datamodel_code_generator.md",
+  "heading": "Code Generation with datamodel-code-generator",
+  "question": "What can pydantic generate from various data sources?",
+  "answer": "pydantic models"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/deepspeed.md",
+  "heading": "DeepSpeed ZeRO > ZeRO stages",
+  "question": "What must you do before using ZeRO-3 stage in transformers?",
+  "answer": "instantiate [TrainingArguments]"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/modeling_rules.md",
+  "heading": "Model structure rules > Rules reference > TRF028",
+  "question": "What license should the transformers model files use?",
+  "answer": "Apache License"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/kv_cache.md",
+  "heading": "Cache strategies",
+  "question": "What is crucial for optimizing model performance in transformers?",
+  "answer": "efficient caching"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/llm_tutorial.md",
+  "heading": "Text generation > Resources",
+  "question": "What is an extension of Transformers focused on optimizing training and inference on specific hardware?",
+  "answer": "Optimum"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/chat_templating_writing.md",
+  "heading": "Writing a chat template > Templates for tools",
+  "question": "What is best to follow when writing templates for tools in transformers?",
+  "answer": "standard API"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/pr_checks.md",
+  "heading": "Pull request checks > Tests > Test job categories",
+  "question": "What type of tests are included for modeling in the transformers documentation?",
+  "answer": "modeling tests"
+ },
+ {
+  "library": "transformers",
+  "page": "transformers/community_integrations/transformers_as_backend.md",
+  "heading": "Building a compatible model backend for inference",
+  "question": "What are transformers compatible with?",
+  "answer": "inference engines like vLLM and SGLang"
+ }
+]
