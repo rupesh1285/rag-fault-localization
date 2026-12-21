@@ -1,0 +1,17 @@
+{
+ "how": "Labelled by the assistant on 2026-12-21 from the saved Phase 1 records, before the detective ran on them. Label = the stage where the right answer was lost: search if the passage with the answer was not among the five passages; answer if it was there and the model still answered wrong or refused.",
+ "cases": [
+  {"question": "Which URL path shows the ReDoc documentation of a FastAPI app by default?", "stage": "answer", "why": "passage found, model refused"},
+  {"question": "Which Pydantic class validates types that are not models, such as a list of integers?", "stage": "search", "why": "passage not found"},
+  {"question": "Which Field argument makes a Pydantic field read-only after creation?", "stage": "search", "why": "passage not found, model guessed init_var"},
+  {"question": "Which Pydantic class looks up a value inside nested data for an alias?", "stage": "search", "why": "passage not found, model guessed AliasGenerator"},
+  {"question": "Which HTTPX class sets the maximum number of connections?", "stage": "answer", "why": "passage found, model said Client"},
+  {"question": "Which FastAPI class runs a task after the response has been sent?", "stage": "search", "why": "passage with the class name not found; model wrote 'Background tasks'"},
+  {"question": "Which class is used to send requests to a FastAPI app inside pytest tests?", "stage": "answer", "why": "passage found, model said AsyncClient"},
+  {"question": "Which Pydantic V2 method turns a model into a dictionary?", "stage": "search", "why": "passage not found; the right answer from memory was then held back by the fact check"},
+  {"question": "Which Pydantic type hides passwords when a model is printed?", "stage": "search", "why": "passage not found"},
+  {"question": "Which HTTPX transport calls a WSGI app directly without a network?", "stage": "answer", "why": "passage found, model wrote 'WSGI transport' instead of the class name"},
+  {"question": "Which Transformers cache class has a fixed size so that it works with torch.compile?", "stage": "search", "why": "passage not found; model wrote 'static cache'"}
+ ],
+ "left_out": [{"question": "How do I disable timeouts completely in HTTPX?", "why": "right in Phase 1, wrong now; the saved record cannot show why"}]
+}
