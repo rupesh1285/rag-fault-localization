@@ -2,7 +2,7 @@
 
 When a chatbot over your documents gives a wrong answer, which part is to blame: the document parsing, the search or the language model? This project answers that by replaying the same question with one part swapped at a time.
 
-**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show.
+**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show. The [website](docs/) shows all 117 recorded investigations, the evidence behind each verdict, and a sampling lab.
 
 ```mermaid
 flowchart LR
@@ -83,15 +83,17 @@ The questions are in [questions/](questions). They were written with an AI assis
 
 ## Run it
 
-Python 3.12, an Intel GPU or a patient CPU, and the models in `models/` (download script: to do).
+Python 3.12 and an Intel GPU (a CPU works, slowly). The models take about 5.7 GB.
 
 ```powershell
 pip install -r requirements.txt
+python -m scripts.get_models
 python -m scripts.fetch_docs
 python -m rag "How do I make a query parameter optional in FastAPI?"
 python -m scripts.evaluate tune
 python -m scripts.build_indexes
 python -m scripts.experiment tune 4
+python -m scripts.site_data
 python -m pytest
 ```
 

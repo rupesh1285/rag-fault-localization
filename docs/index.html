@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG post-mortem: which part caused the wrong answer?</title>
+<meta name="description" content="A detective for RAG systems: it replays a wrong answer with one part swapped at a time and names the part to blame.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <span class="mark" aria-hidden="true">◎</span>
+    <span class="name" id="project-name">RAG post-mortem</span>
+    <nav>
+      <a href="#cases">Case files</a>
+      <a href="#sampling">Sampling lab</a>
+      <a href="#limits">Limits</a>
+      <a href="https://github.com/rupesh1285/rag-postmortem" id="repo">Code</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Root-cause analysis for retrieval-augmented generation</p>
+  <h1>A chatbot gave a wrong answer.<br><span>Which part is to blame?</span></h1>
+  <p class="lede">The detective replays the same question with one part of the system swapped for a tested spare, then with every part swapped except one. The evidence points to the culprit: the document parser, the search, the prompt, the sampling or the guardrail.</p>
+  <div class="stats">
+    <div class="stat"><b>81%</b><span>exact setting named<br><small>47 of 58, untouched questions</small></span></div>
+    <div class="stat"><b>86%</b><span>right stage<br><small>a simple rule: 64%</small></span></div>
+    <div class="stat"><b>8/8</b><span>faults found from<br><small>all their cases together</small></span></div>
+    <div class="stat"><b>160→289</b><span>right answers of 320<br><small>after its fix, on other questions</small></span></div>
+  </div>
+</section>
+
+<section class="wrap pipeline" aria-label="The suspects">
+  <h2>The eight suspects</h2>
+  <p class="note">Every question passes through these parts. Each one has a spare that was first checked on questions the system answers right.</p>
+  <ol class="stages" id="stages"></ol>
+</section>
+
+<section class="wrap" id="cases">
+  <h2>Case files</h2>
+  <p class="note">117 recorded investigations. Pick a group, then a case.</p>
+  <div class="filters" id="filters" role="tablist"></div>
+  <div class="board">
+    <ul class="list" id="list" aria-label="Cases"></ul>
+    <article class="file" id="file" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="wrap" id="sampling">
+  <h2>Sampling lab</h2>
+  <p class="note">How the next word is chosen. The scores below are an example; the project's own sampler does the same steps, in this order.</p>
+  <div class="lab">
+    <div class="knobs">
+      <label>Temperature <output id="t-out">0.7</output><input id="t" type="range" min="0" max="2" step="0.05" value="0.7"></label>
+      <label>Top-k <output id="k-out">off</output><input id="k" type="range" min="0" max="8" step="1" value="0"></label>
+      <label>Top-p <output id="p-out">1.00</output><input id="p" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+      <button id="draw" type="button">Draw 20 words</button>
+      <p class="drawn" id="drawn" aria-live="polite"></p>
+    </div>
+    <div class="bars" id="bars" aria-label="Probability of each next word"></div>
+  </div>
+  <p class="prompt-line">Prompt: <code>To make the parameter optional, set its default to</code> …</p>
+</section>
+
+<section class="wrap" id="limits">
+  <h2>What it cannot do</h2>
+  <ul class="limits">
+    <li><b>It finds a fix, not always the cause.</b> On the system's own 11 mistakes it agreed with hand labels on the stage in only 2 of 10. Cutting the documents another way often brings the right passage up by chance, so the parser gets blamed.</li>
+    <li><b>Two faults at once:</b> it names the stronger one and usually misses the second (both found in 1 of 24).</li>
+    <li><b>Mild faults have many fixes.</b> When several spares each repair the answer, it names them all and cannot pick one.</li>
+    <li><b>Same symptom, same evidence.</b> Showing one passage instead of five and a broken reranker both hide the right passage; from one answer they cannot be told apart.</li>
+    <li><b>Short answers only.</b> Questions have names or values as answers, graded by rule. Long explanations are not measured.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built by Rupesh Agarwal. Qwen2.5-7B (4-bit) on a laptop GPU with OpenVINO, Qdrant, bge-small embeddings and a MiniLM reranker. No online API.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
