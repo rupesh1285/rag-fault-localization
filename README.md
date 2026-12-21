@@ -2,7 +2,7 @@
 
 When a chatbot over your documents gives a wrong answer, which part is to blame: the document parsing, the search or the language model? This project answers that by replaying the same question with one part swapped at a time.
 
-**Status:** the RAG system and the detective work and are measured. Harder tests (several faults at once, real failures) are next.
+**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show.
 
 ```mermaid
 flowchart LR
@@ -52,6 +52,19 @@ Where it fails: faults with the same effect cannot be told apart from one answer
 
 On the tuning questions the first version named the exact setting in 20 of 31 cases. Its replacement for the reranker also switched off the evidence check, so three evidence faults were blamed on the reranker. After the fix: 25 of 31. In that first run 2 of 27 wrong answers did not repeat when run again, and the cause was not found; since then every case is confirmed twice, and none differed in the final run.
 
+## Harder tests (Phase 3)
+
+The detective was not changed for these. Cases come from questions the normal system gets right.
+
+| Test | Cases | Result |
+|---|---|---|
+| Two faults at once (4 pairs) | 24 | Named only true faults in 20, both faults only once, a wrong part in 3, not sure in 1. It finds the stronger fault and misses the second |
+| Mild fault: evidence check | 6 | 6 right |
+| Mild faults: chunking, passages, sampling | 18 | Right part alone in 4. Often many swaps each fix the answer, so it names several parts (a wrong one among them in 11) |
+| The system's own wrong answers, stage labelled by hand first ([labels](questions/real_failures.json)) | 11 | Same stage as the label in 2 of 10; not sure in 1 |
+
+What this shows: replay finds **a change that fixes the answer**, which is not always **the part that broke**. With a known fault the two agree. Without one, a different way of cutting the documents often brings the right passage to the top by chance, so the detective blames the parser or chunking while the hand label says search or answer. A replay result is a lead to check, not a verdict.
+
 The questions are in [questions/](questions). They were written with an AI assistant, and a script checks that every accepted answer is in the docs. They have short answers, so this does not measure long explanations.
 
 ## Parts
@@ -65,6 +78,7 @@ The questions are in [questions/](questions). They were written with an AI assis
 | `rag/guard.py` | Evidence check, source check, invented names and numbers |
 | `rag/pipeline.py` | Runs a question and records every stage, so that it can be replayed |
 | `rag/suspects.py`, `rag/detective.py` | Suspects, replacement parts, known faults; the replay investigation |
+| `scripts/hard.py`, `scripts/real.py` | Two faults at once, mild faults, the system's own wrong answers |
 | `scripts/check_spares.py`, `scripts/experiment.py` | Checks the replacement parts; runs the detective test and proves each fix |
 
 ## Run it

@@ -1,0 +1,471 @@
+[
+ {
+  "question": "Which URL path shows the ReDoc documentation of a FastAPI app by default?",
+  "label": "answer",
+  "why": "passage found, model refused",
+  "now": "refused",
+  "seconds": 5654.8,
+  "verdict": "reranking",
+  "stage": "search",
+  "kind": "one of several",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 1.0,
+   "reranking": 1.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "matching": 0.0,
+   "reranking": 1.0,
+   "passages": 1.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 1.0,
+   "reranking": 2.0,
+   "passages": 2.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "reranking",
+   "passages"
+  ],
+  "samples": 4,
+  "replays": 26,
+  "answers_written": 24
+ },
+ {
+  "question": "Which Pydantic class validates types that are not models, such as a list of integers?",
+  "label": "search",
+  "why": "passage not found",
+  "now": "wrong",
+  "seconds": 128.1,
+  "verdict": "parser",
+  "stage": "document",
+  "kind": "one of several",
+  "before": 0.0,
+  "enough": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 1.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 1.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "parser",
+   "chunking",
+   "reranking",
+   "passages"
+  ],
+  "samples": 4,
+  "replays": 28,
+  "answers_written": 24
+ },
+ {
+  "question": "Which Field argument makes a Pydantic field read-only after creation?",
+  "label": "search",
+  "why": "passage not found, model guessed init_var",
+  "now": "wrong",
+  "seconds": 153.0,
+  "verdict": "matching",
+  "stage": "search",
+  "kind": "one of several",
+  "before": 0.0,
+  "enough": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 1.0,
+   "reranking": 0.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 1.0,
+   "passages": 1.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 2.0,
+   "reranking": 0.0,
+   "passages": 2.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "matching",
+   "passages"
+  ],
+  "samples": 4,
+  "replays": 28,
+  "answers_written": 26
+ },
+ {
+  "question": "Which Pydantic class looks up a value inside nested data for an alias?",
+  "label": "search",
+  "why": "passage not found, model guessed AliasGenerator",
+  "now": "wrong",
+  "seconds": 55.2,
+  "verdict": "matching",
+  "stage": "search",
+  "kind": "one cause",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 1.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {},
+  "everything": null,
+  "score": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 1.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "matching"
+  ],
+  "samples": 2,
+  "replays": 9,
+  "answers_written": 8
+ },
+ {
+  "question": "Which HTTPX class sets the maximum number of connections?",
+  "label": "answer",
+  "why": "passage found, model said Client",
+  "now": "wrong",
+  "seconds": 58.4,
+  "verdict": "parser",
+  "stage": "document",
+  "kind": "one cause",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.5,
+   "chunking": 0.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "parser": 1.0,
+   "passages": 0.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 1.5,
+   "chunking": 0.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "parser"
+  ],
+  "samples": 2,
+  "replays": 12,
+  "answers_written": 11
+ },
+ {
+  "question": "Which FastAPI class runs a task after the response has been sent?",
+  "label": "search",
+  "why": "passage with the class name not found; model wrote 'Background tasks'",
+  "now": "wrong",
+  "seconds": 181.5,
+  "verdict": "parser",
+  "stage": "document",
+  "kind": "one of several",
+  "before": 0.0,
+  "enough": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 1.0,
+   "reranking": 1.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 0.0,
+   "reranking": 0.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 1.0,
+   "reranking": 1.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "parser",
+   "chunking",
+   "matching",
+   "reranking"
+  ],
+  "samples": 4,
+  "replays": 28,
+  "answers_written": 26
+ },
+ {
+  "question": "Which class is used to send requests to a FastAPI app inside pytest tests?",
+  "label": "answer",
+  "why": "passage found, model said AsyncClient",
+  "now": "wrong",
+  "seconds": 51.8,
+  "verdict": "chunking",
+  "stage": "document",
+  "kind": "one cause",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {},
+  "everything": null,
+  "score": {
+   "parser": 0.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "chunking"
+  ],
+  "samples": 2,
+  "replays": 9,
+  "answers_written": 8
+ },
+ {
+  "question": "Which Pydantic V2 method turns a model into a dictionary?",
+  "label": "search",
+  "why": "passage not found; the right answer from memory was then held back by the fact check",
+  "now": "refused",
+  "seconds": 170.1,
+  "verdict": "parser",
+  "stage": "document",
+  "kind": "one of several",
+  "before": 0.0,
+  "enough": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 1.0,
+   "reranking": 1.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 0.0,
+   "reranking": 0.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 1.0,
+   "chunking": 1.0,
+   "matching": 1.0,
+   "reranking": 1.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "parser",
+   "chunking",
+   "matching",
+   "reranking"
+  ],
+  "samples": 4,
+  "replays": 28,
+  "answers_written": 26
+ },
+ {
+  "question": "Which Pydantic type hides passwords when a model is printed?",
+  "label": "search",
+  "why": "passage not found",
+  "now": "wrong",
+  "seconds": 49.3,
+  "verdict": null,
+  "stage": null,
+  "kind": "not sure",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {},
+  "everything": 0.0,
+  "score": {
+   "parser": 0.0,
+   "chunking": 0.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [],
+  "samples": 2,
+  "replays": 10,
+  "answers_written": 9
+ },
+ {
+  "question": "Which HTTPX transport calls a WSGI app directly without a network?",
+  "label": "answer",
+  "why": "passage found, model wrote 'WSGI transport' instead of the class name",
+  "now": "wrong",
+  "seconds": 44.1,
+  "verdict": "chunking",
+  "stage": "document",
+  "kind": "one cause",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {},
+  "everything": null,
+  "score": {
+   "parser": 0.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 0.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "chunking"
+  ],
+  "samples": 2,
+  "replays": 9,
+  "answers_written": 7
+ },
+ {
+  "question": "Which Transformers cache class has a fixed size so that it works with torch.compile?",
+  "label": "search",
+  "why": "passage not found; model wrote 'static cache'",
+  "now": "wrong",
+  "seconds": 158.3,
+  "verdict": "chunking",
+  "stage": "document",
+  "kind": "one of several",
+  "before": 0.0,
+  "enough": {
+   "parser": 0.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "needed": {
+   "chunking": 0.0,
+   "passages": 0.0
+  },
+  "everything": 1.0,
+  "score": {
+   "parser": 0.0,
+   "chunking": 1.0,
+   "matching": 0.0,
+   "reranking": 0.0,
+   "passages": 1.0,
+   "prompt": 0.0,
+   "sampling": 0.0,
+   "evidence": 0.0
+  },
+  "suspects": [
+   "chunking",
+   "passages"
+  ],
+  "samples": 4,
+  "replays": 24,
+  "answers_written": 22
+ }
+]

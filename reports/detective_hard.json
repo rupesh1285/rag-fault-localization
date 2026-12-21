@@ -1523,6 +1523,881 @@
     "replays": 28,
     "answers_written": 24
    }
+  ],
+  "mild fault: passages": [
+   {
+    "question": "Which Transformers class loads a causal language model for text generation?",
+    "accepted": [
+     "AutoModelForCausalLM"
+    ],
+    "answer": "The `AutoTokenizer` class loads a causal language model for text generation. [2]",
+    "truth": [
+     "passages"
+    ],
+    "blamed": [
+     "passages"
+    ],
+    "seconds": 27.4,
+    "verdict": "passages",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "passages"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+    "accepted": [
+     "raise_for_status"
+    ],
+    "answer": "The method `raise_on_4xx_5xx` raises an exception for 4xx and 5xx responses in HTTPX. [2]",
+    "truth": [
+     "passages"
+    ],
+    "blamed": [
+     "chunking",
+     "matching",
+     "passages",
+     "reranking"
+    ],
+    "seconds": 102.1,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "matching",
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 14
+   },
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "DataCollatorForTokenClassification pads batches dynamically for text classification in Transformers [2].",
+    "truth": [
+     "passages"
+    ],
+    "blamed": [
+     "chunking",
+     "passages",
+     "reranking"
+    ],
+    "seconds": 73.8,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 16
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "path [1]",
+    "truth": [
+     "passages"
+    ],
+    "blamed": [
+     "passages"
+    ],
+    "seconds": 29.3,
+    "verdict": "passages",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "passages"
+    ],
+    "samples": 2,
+    "replays": 10,
+    "answers_written": 8
+   },
+   {
+    "question": "Which FastAPI security class reads a bearer token from the Authorization header?",
+    "accepted": [
+     "OAuth2PasswordBearer"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "passages"
+    ],
+    "blamed": [
+     "chunking",
+     "passages"
+    ],
+    "seconds": 81.4,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "passages": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 18
+   },
+   {
+    "question": "What replaced the @root_validator decorator in Pydantic V2?",
+    "accepted": [
+     "model_validator"
+    ],
+    "answer": "I could not find this in the documents. [2]",
+    "truth": [
+     "passages"
+    ],
+    "blamed": [
+     "parser",
+     "passages",
+     "reranking"
+    ],
+    "seconds": 8535.7,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 26,
+    "answers_written": 22
+   }
+  ],
+  "mild fault: sampling": [
+   {
+    "question": "Which library does Transformers use for LoRA adapters?",
+    "accepted": [
+     "PEFT"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "sampling"
+    ],
+    "blamed": [
+     "sampling"
+    ],
+    "seconds": 139.7,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.5,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": -0.5,
+     "reranking": -0.5,
+     "passages": 0.5,
+     "prompt": 0.25,
+     "sampling": 0.5,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "passages": 0.0,
+     "sampling": 0.25
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": -0.5,
+     "reranking": -0.5,
+     "passages": 0.5,
+     "prompt": 0.25,
+     "sampling": 0.75,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 4,
+    "replays": 27,
+    "answers_written": 25
+   },
+   {
+    "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+    "accepted": [
+     "raise_for_status"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "sampling"
+    ],
+    "blamed": [],
+    "seconds": 203.1,
+    "verdict": null,
+    "stage": null,
+    "kind": "not sure",
+    "before": 0.75,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.25,
+     "matching": 0.25,
+     "reranking": 0.25,
+     "passages": -0.25,
+     "prompt": 0.25,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.25,
+     "matching": 0.25,
+     "reranking": 0.25,
+     "passages": -0.25,
+     "prompt": 0.25,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "suspects": [],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 18
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "The type in a FastAPI path declaration that lets a path parameter contain slashes is `path`. [1]",
+    "truth": [
+     "sampling"
+    ],
+    "blamed": [],
+    "seconds": 121.2,
+    "verdict": null,
+    "stage": null,
+    "kind": "not sure",
+    "before": 0.75,
+    "enough": {
+     "parser": -0.25,
+     "chunking": -0.5,
+     "matching": 0.0,
+     "reranking": -0.25,
+     "passages": 0.25,
+     "prompt": -0.5,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": -0.25,
+     "chunking": -0.5,
+     "matching": 0.0,
+     "reranking": -0.25,
+     "passages": 0.25,
+     "prompt": -0.5,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "suspects": [],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 16
+   },
+   {
+    "question": "How do I disable the Swagger UI docs of a FastAPI app?",
+    "accepted": [
+     "docs_url=None",
+     "docs_url"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "sampling"
+    ],
+    "blamed": [],
+    "seconds": 396.7,
+    "verdict": null,
+    "stage": null,
+    "kind": "not sure",
+    "before": 0.75,
+    "enough": {
+     "parser": 0.25,
+     "chunking": 0.25,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.25,
+     "prompt": 0.25,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 1.0,
+    "score": {
+     "parser": 0.25,
+     "chunking": 0.25,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.25,
+     "prompt": 0.25,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "suspects": [],
+    "samples": 4,
+    "replays": 26,
+    "answers_written": 22
+   },
+   {
+    "question": "Which HTTPX transport sends requests directly to an ASGI app?",
+    "accepted": [
+     "ASGITransport"
+    ],
+    "answer": "The ASGI transport sends requests directly to an ASGI app. [2] [4]",
+    "truth": [
+     "sampling"
+    ],
+    "blamed": [
+     "chunking",
+     "parser",
+     "reranking"
+    ],
+    "seconds": 165.2,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "chunking",
+     "reranking"
+    ],
+    "samples": 4,
+    "replays": 28,
+    "answers_written": 24
+   },
+   {
+    "question": "Which method uploads a Transformers model to the Hub?",
+    "accepted": [
+     "push_to_hub"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "sampling"
+    ],
+    "blamed": [
+     "chunking",
+     "prompt",
+     "reranking",
+     "sampling"
+    ],
+    "seconds": 522.7,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.25,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.75,
+     "matching": 0.0,
+     "reranking": 0.75,
+     "passages": 0.5,
+     "prompt": 0.75,
+     "sampling": 0.75,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.5,
+     "chunking": 0.75,
+     "matching": 0.0,
+     "reranking": 0.75,
+     "passages": 0.5,
+     "prompt": 0.75,
+     "sampling": 0.75,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "reranking",
+     "prompt",
+     "sampling"
+    ],
+    "samples": 4,
+    "replays": 30,
+    "answers_written": 26
+   }
+  ],
+  "mild fault: evidence": [
+   {
+    "question": "Which decorator registers a custom exception handler in FastAPI?",
+    "accepted": [
+     "@app.exception_handler",
+     "exception_handler"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "evidence"
+    ],
+    "blamed": [
+     "evidence"
+    ],
+    "seconds": 8.1,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which generate argument limits how many new tokens Transformers produces?",
+    "accepted": [
+     "max_new_tokens"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "evidence"
+    ],
+    "blamed": [
+     "evidence"
+    ],
+    "seconds": 9.5,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which setting stops Pydantic from converting the string '123' into an integer?",
+    "accepted": [
+     "strict",
+     "strict mode",
+     "strict=True"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "evidence"
+    ],
+    "blamed": [
+     "evidence"
+    ],
+    "seconds": 9.7,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which training argument saves memory by recomputing activations?",
+    "accepted": [
+     "gradient_checkpointing"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "evidence"
+    ],
+    "blamed": [
+     "evidence"
+    ],
+    "seconds": 6.0,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which type in a FastAPI path declaration lets a path parameter contain slashes?",
+    "accepted": [
+     ":path"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "evidence"
+    ],
+    "blamed": [
+     "evidence"
+    ],
+    "seconds": 18.8,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 10,
+    "answers_written": 3
+   },
+   {
+    "question": "Which FastAPI class helps split path operations into several files?",
+    "accepted": [
+     "APIRouter"
+    ],
+    "answer": "I could not find this in the documents.",
+    "truth": [
+     "evidence"
+    ],
+    "blamed": [
+     "evidence"
+    ],
+    "seconds": 6.1,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   }
   ]
  },
  "survived": {
@@ -1618,6 +2493,221 @@
    "Which training argument simulates a larger batch by adding up gradients over several steps?",
    "Which HTTPX class provides digest authentication?",
    "Which class serves static files from a folder in a FastAPI app?"
+  ],
+  "mild fault: passages": [
+   "Which HTTP status code does FastAPI use for successful responses by default?",
+   "What is the default decoding strategy in Transformers generate?",
+   "Which decorator registers a custom exception handler in FastAPI?",
+   "Which exception does raise_for_status throw in HTTPX?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which file format does Transformers use for safe weights instead of pickle?",
+   "Which library does Transformers use for LoRA adapters?",
+   "Which HTTPX client option adds a common prefix to all request URLs?",
+   "In which language is pydantic-core written?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which generate argument limits how many new tokens Transformers produces?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "What was @validate_arguments renamed to in Pydantic V2?",
+   "Which HTTPX class reads usernames and passwords from a .netrc file?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which HTTPX class replaces requests.Session?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Field argument tells Pydantic which field chooses the model in a union?",
+   "Which setting stops Pydantic from converting the string '123' into an integer?",
+   "Which Pydantic V2 method turns a model into a JSON string?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which Trainer method resumes or starts training in Transformers?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Which two async libraries does HTTPX support?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which generate argument uses a smaller model for speculative decoding in Transformers?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "How do I install HTTPX with SOCKS proxy support?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which package provides the default SSL certificates that HTTPX uses?",
+   "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which training argument saves memory by recomputing activations?",
+   "Which Transformers callback stops training when a metric no longer improves?",
+   "What does FastAPI convert underscores to in header parameter names by default?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+   "Which FastAPI class helps split path operations into several files?",
+   "Which keyword in a FastAPI dependency lets code run after the response, for example to close a database session?",
+   "Which data type did the QLoRA paper introduce for 4-bit weights, available in bitsandbytes?",
+   "Which Pydantic configuration validates values when an attribute is assigned?",
+   "Which argument selects the attention implementation when loading a Transformers model?",
+   "Which Pydantic function creates a model class at runtime?",
+   "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+   "Which HTTPX class sends asynchronous requests?",
+   "Which Transformers class prints generated text word by word as it is produced?",
+   "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+   "Which HTTPX exception is raised when no connection from the pool is free in time?",
+   "Which template engine do the FastAPI docs use for HTML pages?",
+   "How do I send one body parameter inside a key of its own name in FastAPI?",
+   "Which Transformers function creates a ready-to-use inference object for a task?",
+   "Which FastAPI middleware class allows requests from other origins in a browser?",
+   "Which Pydantic method creates a model without validation?",
+   "Which method streams a large response line by line in HTTPX?",
+   "Which command runs a FastAPI app in development mode with auto-reload?",
+   "Which Transformers class loads the right tokenizer for a checkpoint?",
+   "Which exception does Pydantic raise when data is not valid?",
+   "Which mode does Pydantic use by default to validate unions?"
+  ],
+  "mild fault: sampling": [
+   "Which HTTP status code does FastAPI use for successful responses by default?",
+   "What is the default decoding strategy in Transformers generate?",
+   "Which decorator registers a custom exception handler in FastAPI?",
+   "Which exception does raise_for_status throw in HTTPX?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which file format does Transformers use for safe weights instead of pickle?",
+   "Which HTTPX client option adds a common prefix to all request URLs?",
+   "In which language is pydantic-core written?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which generate argument limits how many new tokens Transformers produces?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "What was @validate_arguments renamed to in Pydantic V2?",
+   "Which Transformers class loads a causal language model for text generation?",
+   "Which HTTPX class reads usernames and passwords from a .netrc file?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which HTTPX class replaces requests.Session?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Field argument tells Pydantic which field chooses the model in a union?",
+   "Which setting stops Pydantic from converting the string '123' into an integer?",
+   "Which Pydantic V2 method turns a model into a JSON string?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which Trainer method resumes or starts training in Transformers?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Which data collator pads batches dynamically for text classification in Transformers?",
+   "Which two async libraries does HTTPX support?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which generate argument uses a smaller model for speculative decoding in Transformers?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "How do I install HTTPX with SOCKS proxy support?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which package provides the default SSL certificates that HTTPX uses?",
+   "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which training argument saves memory by recomputing activations?",
+   "Which Transformers callback stops training when a metric no longer improves?",
+   "What does FastAPI convert underscores to in header parameter names by default?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+   "Which FastAPI class helps split path operations into several files?",
+   "Which keyword in a FastAPI dependency lets code run after the response, for example to close a database session?",
+   "Which data type did the QLoRA paper introduce for 4-bit weights, available in bitsandbytes?",
+   "Which Pydantic configuration validates values when an attribute is assigned?",
+   "Which argument selects the attention implementation when loading a Transformers model?",
+   "Which Pydantic function creates a model class at runtime?",
+   "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+   "Which HTTPX class sends asynchronous requests?",
+   "Which Transformers class prints generated text word by word as it is produced?",
+   "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+   "Which HTTPX exception is raised when no connection from the pool is free in time?",
+   "Which template engine do the FastAPI docs use for HTML pages?",
+   "How do I send one body parameter inside a key of its own name in FastAPI?",
+   "Which Transformers function creates a ready-to-use inference object for a task?",
+   "Which FastAPI middleware class allows requests from other origins in a browser?",
+   "Which Pydantic method creates a model without validation?",
+   "Which method streams a large response line by line in HTTPX?",
+   "Which command runs a FastAPI app in development mode with auto-reload?",
+   "Which FastAPI security class reads a bearer token from the Authorization header?",
+   "Which Transformers class loads the right tokenizer for a checkpoint?",
+   "Which exception does Pydantic raise when data is not valid?",
+   "Which mode does Pydantic use by default to validate unions?",
+   "What replaced the @root_validator decorator in Pydantic V2?",
+   "How do I mark a FastAPI path operation as outdated in the docs without removing it?",
+   "What happens to extra fields in a Pydantic model by default?",
+   "How many keep-alive connections does HTTPX allow by default?",
+   "Which environment variable makes Transformers use only cached files?",
+   "Which FastAPI class should I use to receive large uploaded files without keeping everything in memory?",
+   "Which cache class does Transformers use by default during generation?",
+   "Does HTTPX follow redirects by default?",
+   "On which side should inputs be padded for text generation with Transformers LLMs?",
+   "What is the default timeout for network inactivity in HTTPX?",
+   "Which generate argument turns on sampling in Transformers?",
+   "How do I declare a private attribute with a default factory in Pydantic?",
+   "Which HTTPX exception is raised when a connection cannot be made in time?",
+   "Which training argument simulates a larger batch by adding up gradients over several steps?",
+   "Which HTTPX class provides digest authentication?",
+   "Which class serves static files from a folder in a FastAPI app?",
+   "Which Pydantic base class can be subclassed to create generic models together with BaseModel?",
+   "How do I install HTTPX with HTTP/2 support?",
+   "Which FastAPI class provides simple username and password login through HTTP Basic?",
+   "Which value of the extra setting makes Pydantic raise an error for unknown fields?",
+   "Which library provides the web parts that FastAPI is built on?",
+   "Which tokenizer method formats chat messages for a Transformers model?",
+   "Which two event hooks does an HTTPX client support?",
+   "Which FastAPI setting hides a single path operation from the OpenAPI docs?",
+   "Which Pydantic attribute contains the fields that were explicitly set?",
+   "Which FastAPI response class sends a file from disk?",
+   "Which HTTPX argument turns on following redirects?",
+   "Which argument spreads a large Transformers model over the available devices automatically?",
+   "Which Pydantic decorator includes a property in the serialized output?",
+   "Which command runs a FastAPI app in production mode?",
+   "Which exception is raised in FastAPI when a WebSocket client disconnects?",
+   "Which FastAPI function converts a Pydantic model into data that can be stored as JSON?",
+   "Which exception do I raise in FastAPI to return an HTTP error to the client?",
+   "Which HTTPX argument sends JSON data in a POST request?",
+   "Which Field argument creates a default value with a function in Pydantic?",
+   "Which method rebuilds a Pydantic model after a forward reference becomes available?",
+   "Which FastAPI class receives the username and password as form data in the OAuth2 password flow?",
+   "Which package must be installed to receive form data in FastAPI?",
+   "Which generate argument turns on beam search in Transformers?",
+   "Which parameter of a FastAPI path operation decorator sets the HTTP status code of the response?",
+   "Which exception does FastAPI raise internally when a request contains invalid data?",
+   "How do I tell FastAPI to leave values that were not set out of the response?",
+   "Which apply_chat_template argument adds the tokens that start an assistant reply?",
+   "Which function should compare secrets in FastAPI to protect against timing attacks?",
+   "Which Pydantic method copies a model and can change some fields?",
+   "Which attribute of a FastAPI app replaces a dependency with another one during tests?",
+   "Which Transformers class holds the training hyperparameters?",
+   "Which argument allows Transformers to run custom model code from the Hub?",
+   "Which Transformers class runs training without writing a training loop?",
+   "Which HTTPX option enables HTTP/2?",
+   "Which FastAPI decorator defines a WebSocket endpoint?",
+   "Which FastAPI option tells the app about a path prefix that a proxy strips?",
+   "Which Pydantic V2 method validates a Python dictionary and creates a model?",
+   "Which numeric validation in FastAPI means greater than or equal?",
+   "Which FastAPI method mounts a separate application under a path?"
+  ],
+  "mild fault: evidence": [
+   "Which HTTP status code does FastAPI use for successful responses by default?",
+   "What is the default decoding strategy in Transformers generate?",
+   "Which exception does raise_for_status throw in HTTPX?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which file format does Transformers use for safe weights instead of pickle?",
+   "Which library does Transformers use for LoRA adapters?",
+   "Which HTTPX client option adds a common prefix to all request URLs?",
+   "In which language is pydantic-core written?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "What was @validate_arguments renamed to in Pydantic V2?",
+   "Which Transformers class loads a causal language model for text generation?",
+   "Which HTTPX class reads usernames and passwords from a .netrc file?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which HTTPX class replaces requests.Session?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Field argument tells Pydantic which field chooses the model in a union?",
+   "Which Pydantic V2 method turns a model into a JSON string?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which Trainer method resumes or starts training in Transformers?",
+   "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Which data collator pads batches dynamically for text classification in Transformers?",
+   "Which two async libraries does HTTPX support?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which generate argument uses a smaller model for speculative decoding in Transformers?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "How do I install HTTPX with SOCKS proxy support?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which package provides the default SSL certificates that HTTPX uses?",
+   "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which Transformers callback stops training when a metric no longer improves?",
+   "What does FastAPI convert underscores to in header parameter names by default?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Trainer argument receives the function that calculates accuracy in Transformers?"
   ]
  }
 }
