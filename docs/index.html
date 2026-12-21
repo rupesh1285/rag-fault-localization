@@ -3,84 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAG post-mortem: which part caused the wrong answer?</title>
-<meta name="description" content="A detective for RAG systems: it replays a wrong answer with one part swapped at a time and names the part to blame.">
-<link rel="stylesheet" href="style.css">
+<title>RAG Fault Localization</title>
+<meta name="description" content="Finds the component behind a wrong RAG answer by counterfactual replay: swap one part at a time, watch the answer change.">
+<meta name="theme-color" content="#07090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Lucide icons (ISC licence) -->
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+</svg>
+
 <header class="top">
   <div class="wrap bar">
-    <span class="mark" aria-hidden="true">◎</span>
-    <span class="name" id="project-name">RAG post-mortem</span>
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>RAG Fault Localization</a>
     <nav>
-      <a href="#cases">Case files</a>
-      <a href="#sampling">Sampling lab</a>
+      <a href="#replay">Replay</a>
+      <a href="#results">Results</a>
+      <a href="#sampling">Sampling</a>
       <a href="#limits">Limits</a>
-      <a href="https://github.com/rupesh1285/rag-postmortem" id="repo">Code</a>
+      <a class="gh" href="https://github.com/rupesh1285/rag-fault-localization"><svg><use href="#i-github"/></svg>Code</a>
     </nav>
   </div>
 </header>
 
-<main>
-<section class="hero wrap">
-  <p class="eyebrow">Root-cause analysis for retrieval-augmented generation</p>
-  <h1>A chatbot gave a wrong answer.<br><span>Which part is to blame?</span></h1>
-  <p class="lede">The detective replays the same question with one part of the system swapped for a tested spare, then with every part swapped except one. The evidence points to the culprit: the document parser, the search, the prompt, the sampling or the guardrail.</p>
-  <div class="stats">
-    <div class="stat"><b>81%</b><span>exact setting named<br><small>47 of 58, untouched questions</small></span></div>
-    <div class="stat"><b>86%</b><span>right stage<br><small>a simple rule: 64%</small></span></div>
-    <div class="stat"><b>8/8</b><span>faults found from<br><small>all their cases together</small></span></div>
-    <div class="stat"><b>160→289</b><span>right answers of 320<br><small>after its fix, on other questions</small></span></div>
-  </div>
-</section>
-
-<section class="wrap pipeline" aria-label="The suspects">
-  <h2>The eight suspects</h2>
-  <p class="note">Every question passes through these parts. Each one has a spare that was first checked on questions the system answers right.</p>
-  <ol class="stages" id="stages"></ol>
-</section>
-
-<section class="wrap" id="cases">
-  <h2>Case files</h2>
-  <p class="note">117 recorded investigations. Pick a group, then a case.</p>
-  <div class="filters" id="filters" role="tablist"></div>
-  <div class="board">
-    <ul class="list" id="list" aria-label="Cases"></ul>
-    <article class="file" id="file" aria-live="polite"></article>
-  </div>
-</section>
-
-<section class="wrap" id="sampling">
-  <h2>Sampling lab</h2>
-  <p class="note">How the next word is chosen. The scores below are an example; the project's own sampler does the same steps, in this order.</p>
-  <div class="lab">
-    <div class="knobs">
-      <label>Temperature <output id="t-out">0.7</output><input id="t" type="range" min="0" max="2" step="0.05" value="0.7"></label>
-      <label>Top-k <output id="k-out">off</output><input id="k" type="range" min="0" max="8" step="1" value="0"></label>
-      <label>Top-p <output id="p-out">1.00</output><input id="p" type="range" min="0.05" max="1" step="0.05" value="1"></label>
-      <button id="draw" type="button">Draw 20 words</button>
-      <p class="drawn" id="drawn" aria-live="polite"></p>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow reveal">Counterfactual replay for retrieval-augmented generation</p>
+      <h1 class="reveal">A RAG system gave a wrong answer.<br><span class="grad">Which component caused it?</span></h1>
+      <p class="lede reveal">Every answer passes through eight components. This project replays the failed question with one component swapped for a tested spare, then with every component swapped except one, and localizes the fault from how the answer changes.</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="#replay"><svg><use href="#i-play"/></svg>Watch an investigation</a>
+        <a class="btn" href="https://github.com/rupesh1285/rag-fault-localization"><svg><use href="#i-github"/></svg>Source</a>
+      </div>
     </div>
-    <div class="bars" id="bars" aria-label="Probability of each next word"></div>
+    <figure class="scene reveal">
+      <canvas id="flow" aria-label="Animation: questions flow through the pipeline, one component breaks, the detective finds it"></canvas>
+      <figcaption id="flow-caption">Questions flow through the pipeline</figcaption>
+    </figure>
   </div>
-  <p class="prompt-line">Prompt: <code>To make the parameter optional, set its default to</code> …</p>
+  <div class="wrap stats">
+    <div class="stat reveal"><b data-count="81" data-suffix="%">0</b><span>exact component named</span><small>47 of 58 cases, untouched questions</small></div>
+    <div class="stat reveal"><b data-count="86" data-suffix="%">0</b><span>right pipeline stage</span><small>a rule without replays: 64%</small></div>
+    <div class="stat reveal"><b data-count="95" data-suffix="%">0</b><span>right when it names one clear cause</span><small>39 of 41</small></div>
+    <div class="stat reveal"><b data-count="90" data-suffix="%">0</b><span>other questions right after its fix</span><small>up from 50%, on 320 answers</small></div>
+  </div>
 </section>
 
-<section class="wrap" id="limits">
-  <h2>What it cannot do</h2>
-  <ul class="limits">
-    <li><b>It finds a fix, not always the cause.</b> On the system's own 11 mistakes it agreed with hand labels on the stage in only 2 of 10. Cutting the documents another way often brings the right passage up by chance, so the parser gets blamed.</li>
-    <li><b>Two faults at once:</b> it names the stronger one and usually misses the second (both found in 1 of 24).</li>
-    <li><b>Mild faults have many fixes.</b> When several spares each repair the answer, it names them all and cannot pick one.</li>
-    <li><b>Same symptom, same evidence.</b> Showing one passage instead of five and a broken reranker both hide the right passage; from one answer they cannot be told apart.</li>
-    <li><b>Short answers only.</b> Questions have names or values as answers, graded by rule. Long explanations are not measured.</li>
-  </ul>
+<section class="wrap block" id="how">
+  <h2 class="reveal">Two questions for each suspect</h2>
+  <div class="how">
+    <div class="how-card reveal"><span class="k">Enough?</span><p>Swap <b>only this component</b> for its spare. Does the answer become right?</p></div>
+    <div class="how-card reveal"><span class="k">Needed?</span><p>Swap <b>every component except this one</b>. Does the answer stay wrong?</p></div>
+    <div class="how-card reveal"><span class="k">Spares are tested</span><p>Each spare was first checked on questions the system answers right: 49 to 56 of 58 stay right, against 53 normally.</p></div>
+  </div>
+</section>
+
+<section class="wrap block" id="replay">
+  <h2 class="reveal">Replay an investigation</h2>
+  <p class="note reveal">117 recorded cases. Pick one and run its replay: each swap is shown as it was measured.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="console">
+    <aside class="picker">
+      <input id="find" type="search" placeholder="Search questions" aria-label="Search questions">
+      <ul id="list" aria-label="Cases"></ul>
+    </aside>
+    <article class="case" id="case">
+      <header class="case-head">
+        <span class="tag" id="c-group"></span>
+        <h3 id="c-question"></h3>
+        <dl class="qa">
+          <div><dt>Expected</dt><dd id="c-expected"></dd></div>
+          <div><dt>System said</dt><dd id="c-answer" class="wrong"></dd></div>
+          <div><dt>Ground truth</dt><dd id="c-truth"></dd></div>
+        </dl>
+      </header>
+      <div class="run-row">
+        <button class="btn primary" id="run" type="button"><svg><use href="#i-play"/></svg>Run replay</button>
+        <span class="progress" id="progress">8 suspects · ready</span>
+      </div>
+      <div class="suspects" id="suspects"></div>
+      <div class="verdict" id="verdict" hidden>
+        <span class="stamp" id="stamp"></span>
+        <div><span class="v-label">Detective names</span><b id="v-named"></b><small id="v-meta"></small></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap block" id="results">
+  <h2 class="reveal">Results on untouched questions</h2>
+  <p class="note reveal">One run, on 81 questions never used for tuning. Eight faults were injected one at a time, so the true cause is known.</p>
+  <div class="results">
+    <div class="panel reveal">
+      <h3>Right pipeline stage</h3>
+      <div class="hbar"><span>Replay detective</span><div><i data-w="86.2"></i></div><b>86%</b></div>
+      <div class="hbar dim"><span>Rule without replays</span><div><i data-w="63.8"></i></div><b>64%</b></div>
+      <div class="hbar"><span>Exact component</span><div><i data-w="81"></i></div><b>81%</b></div>
+      <p class="small">Detective right where the rule was wrong: 17 cases; the reverse: 4 (sign test p = 0.007).</p>
+    </div>
+    <div class="panel reveal">
+      <h3>Per injected fault</h3>
+      <div class="faults" id="faults"></div>
+      <p class="small">Cases where its first-ranked suspect was the broken component (47 of 58 in total). All eight faults were found when their cases were combined.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="sampling">
+  <h2 class="reveal">Sampling lab</h2>
+  <p class="note reveal">One of the suspects is sampling. Move the knobs to see how the next word is chosen; the project's sampler does these steps in this order. The scores are an example.</p>
+  <div class="lab reveal">
+    <div class="knobs">
+      <p class="prompt"><code>…set its default to</code><span class="cursor" id="next-word">None</span></p>
+      <label>Temperature <output id="t-out"></output><input id="t" type="range" min="0" max="2" step="0.05" value="0.7"></label>
+      <label>Top-k <output id="k-out"></output><input id="k" type="range" min="0" max="8" step="1" value="0"></label>
+      <label>Top-p <output id="p-out"></output><input id="p" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+      <button class="btn primary" id="draw" type="button"><svg><use href="#i-shuffle"/></svg>Sample 30 words</button>
+    </div>
+    <div>
+      <div class="bars" id="bars"></div>
+      <div class="drawn" id="drawn" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="limits">
+  <h2 class="reveal">Where it fails</h2>
+  <div class="limits">
+    <div class="limit reveal"><svg><use href="#i-alert"/></svg><h3>A fix is not always the cause</h3><p>On the system's own 11 mistakes, labelled by hand before the run, it agreed on the stage in 2 of 10. Cutting the documents another way often brings the right passage up by chance.</p></div>
+    <div class="limit reveal"><svg><use href="#i-alert"/></svg><h3>Two faults at once</h3><p>It names the stronger fault and usually misses the second: both found in 1 of 24 cases, a healthy part blamed in 3.</p></div>
+    <div class="limit reveal"><svg><use href="#i-alert"/></svg><h3>Same symptom, same evidence</h3><p>One passage instead of five and a broken reranker both hide the right passage. From one answer they cannot be told apart, so both are named.</p></div>
+    <div class="limit reveal"><svg><use href="#i-alert"/></svg><h3>Short answers only</h3><p>Answers are names and values graded by rule. Long explanations are not measured.</p></div>
+  </div>
 </section>
 </main>
 
-<footer class="wrap foot">
-  <p>Built by Rupesh Agarwal. Qwen2.5-7B (4-bit) on a laptop GPU with OpenVINO, Qdrant, bge-small embeddings and a MiniLM reranker. No online API.</p>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p><b>RAG Fault Localization</b> by Rupesh Agarwal.</p>
+    <p>Qwen2.5-7B (4-bit) with its own sampler and KV-cache decoding, OpenVINO on a laptop GPU, Qdrant hybrid search, bge-small embeddings, MiniLM reranker, guardrails. No online API.</p>
+  </div>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

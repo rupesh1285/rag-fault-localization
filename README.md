@@ -1,8 +1,10 @@
-# RAG post-mortem (working name)
+# RAG Fault Localization
+
+Finding the component behind a wrong answer with counterfactual replay.
 
 When a chatbot over your documents gives a wrong answer, which part is to blame: the document parsing, the search or the language model? This project answers that by replaying the same question with one part swapped at a time.
 
-**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show. The [website](docs/) shows all 117 recorded investigations, the evidence behind each verdict, and a sampling lab.
+**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show. **Website:** [rupesh1285.github.io/rag-fault-localization](https://rupesh1285.github.io/rag-fault-localization/) replays all 117 recorded investigations step by step, with the evidence behind each verdict and a sampling lab.
 
 ```mermaid
 flowchart LR
