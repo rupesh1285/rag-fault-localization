@@ -1,0 +1,3584 @@
+{
+ "normal": {
+  "Which parameter of a FastAPI path operation decorator sets the HTTP status code of the response?": "right",
+  "Which URL path shows the Swagger UI docs of a FastAPI app by default?": "right",
+  "At which URL does FastAPI serve the generated OpenAPI schema by default?": "right",
+  "Which package must be installed to receive form data in FastAPI?": "right",
+  "Which FastAPI class should I use to receive large uploaded files without keeping everything in memory?": "right",
+  "Which exception do I raise in FastAPI to return an HTTP error to the client?": "right",
+  "Which exception does FastAPI raise internally when a request contains invalid data?": "right",
+  "Which FastAPI class runs a task after the response has been sent?": "wrong",
+  "Which FastAPI method adds the routes of an APIRouter to the main app?": "right",
+  "Which FastAPI middleware class allows requests from other origins in a browser?": "right",
+  "Which class is used to send requests to a FastAPI app inside pytest tests?": "wrong",
+  "How do I tell FastAPI to leave values that were not set out of the response?": "right",
+  "Which FastAPI setting hides a single path operation from the OpenAPI docs?": "right",
+  "How do I mark a FastAPI path operation as outdated in the docs without removing it?": "right",
+  "Which FastAPI parameter handles startup and shutdown logic with one context manager?": "right",
+  "Which command runs a FastAPI app in development mode with auto-reload?": "right",
+  "Which FastAPI class receives the username and password as form data in the OAuth2 password flow?": "right",
+  "Which FastAPI class provides simple username and password login through HTTP Basic?": "right",
+  "Which function should compare secrets in FastAPI to protect against timing attacks?": "right",
+  "Which FastAPI method mounts a separate application under a path?": "right",
+  "Which class serves static files from a folder in a FastAPI app?": "right",
+  "Which FastAPI decorator defines a WebSocket endpoint?": "right",
+  "Which exception is raised in FastAPI when a WebSocket client disconnects?": "right",
+  "Which template engine do the FastAPI docs use for HTML pages?": "right",
+  "Which FastAPI response class redirects the client to another URL?": "right",
+  "Which Pydantic V2 method validates a Python dictionary and creates a model?": "right",
+  "Which Pydantic V2 method turns a model into a dictionary?": "refused",
+  "Which Pydantic V2 method validates a JSON string directly?": "right",
+  "Which Pydantic method returns the JSON schema of a model?": "right",
+  "Which Pydantic method copies a model and can change some fields?": "right",
+  "What replaced the @validator decorator in Pydantic V2?": "right",
+  "What replaced the @root_validator decorator in Pydantic V2?": "right",
+  "What was allow_population_by_field_name renamed to in Pydantic V2?": "right",
+  "Into which package was BaseSettings moved in Pydantic V2?": "right",
+  "Which tool helps to migrate code from Pydantic V1 to V2 automatically?": "right",
+  "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?": "right",
+  "What happens to extra fields in a Pydantic model by default?": "right",
+  "Which value of the extra setting makes Pydantic raise an error for unknown fields?": "right",
+  "Which Pydantic configuration validates values when an attribute is assigned?": "right",
+  "Which Field argument tells Pydantic which field chooses the model in a union?": "right",
+  "Which Pydantic type hides passwords when a model is printed?": "wrong",
+  "Which exception does Pydantic raise when data is not valid?": "right",
+  "Which built-in exceptions should my code raise inside a Pydantic validator?": "right",
+  "Which Pydantic validators run before its own internal parsing of the value?": "right",
+  "Which Pydantic decorator customises how one field is serialized?": "right",
+  "Which Pydantic function creates a model class at runtime?": "right",
+  "Which Pydantic base class can be subclassed to create generic models together with BaseModel?": "right",
+  "Does HTTPX follow redirects by default?": "right",
+  "Which HTTPX argument turns on following redirects?": "right",
+  "How do I disable timeouts completely in HTTPX?": "wrong",
+  "Which HTTPX class sends asynchronous requests?": "right",
+  "Which HTTPX exception is raised when no connection from the pool is free in time?": "right",
+  "Which method raises an exception for 4xx and 5xx responses in HTTPX?": "right",
+  "How do I install HTTPX with HTTP/2 support?": "right",
+  "What is the default maximum number of connections in the HTTPX pool?": "right",
+  "How many keep-alive connections does HTTPX allow by default?": "right",
+  "Which HTTPX transport calls a WSGI app directly without a network?": "wrong",
+  "Which HTTPX transport returns fake responses for tests?": "right",
+  "Which HTTPX client option adds a common prefix to all request URLs?": "right",
+  "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?": "right",
+  "Which two event hooks does an HTTPX client support?": "right",
+  "Which HTTPX argument sends JSON data in a POST request?": "right",
+  "Which method streams a large response line by line in HTTPX?": "right",
+  "Which Transformers function creates a ready-to-use inference object for a task?": "right",
+  "Which Transformers class loads the right tokenizer for a checkpoint?": "right",
+  "Which Transformers class runs training without writing a training loop?": "right",
+  "Which method uploads a Transformers model to the Hub?": "right",
+  "Which argument spreads a large Transformers model over the available devices automatically?": "right",
+  "What is the default decoding strategy in Transformers generate?": "right",
+  "Which generate argument turns on beam search in Transformers?": "right",
+  "Which tokenizer method formats chat messages for a Transformers model?": "right",
+  "Which apply_chat_template argument adds the tokens that start an assistant reply?": "right",
+  "Which Transformers class configures bitsandbytes quantization?": "right",
+  "Which training argument saves memory by recomputing activations?": "right",
+  "Which training argument simulates a larger batch by adding up gradients over several steps?": "right",
+  "Which data collator pads batches dynamically for text classification in Transformers?": "right",
+  "Which Transformers callback stops training when a metric no longer improves?": "right",
+  "Which argument allows Transformers to run custom model code from the Hub?": "right",
+  "Which cache class does Transformers use by default during generation?": "right",
+  "Which Transformers cache class has a fixed size so that it works with torch.compile?": "wrong",
+  "Which Trainer argument receives the function that calculates accuracy in Transformers?": "right"
+ },
+ "cases": {
+  "parser": [
+   {
+    "question": "Which HTTPX client option adds a common prefix to all request URLs?",
+    "accepted": [
+     "base_url"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 23.6,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which Transformers callback stops training when a metric no longer improves?",
+    "accepted": [
+     "EarlyStoppingCallback"
+    ],
+    "answer": "I could not find this in the documents. [2] [5]",
+    "rule": "answer",
+    "seconds": 103.0,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "chunking"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 20
+   },
+   {
+    "question": "Which Pydantic configuration validates values when an attribute is assigned?",
+    "accepted": [
+     "validate_assignment"
+    ],
+    "answer": "I could not find this in the documents. [1] [4]",
+    "rule": "answer",
+    "seconds": 124.1,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "reranking": 0.0,
+     "prompt": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 2.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 2.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 28,
+    "answers_written": 24
+   },
+   {
+    "question": "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+    "accepted": [
+     "bump-pydantic"
+    ],
+    "answer": "I could not find this in the documents. [4]",
+    "rule": "answer",
+    "seconds": 152.4,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "chunking",
+     "reranking",
+     "passages",
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 30,
+    "answers_written": 26
+   },
+   {
+    "question": "Which template engine do the FastAPI docs use for HTML pages?",
+    "accepted": [
+     "Jinja2"
+    ],
+    "answer": "The FastAPI docs use Jinja2Templates for HTML pages [2].",
+    "rule": "answer",
+    "seconds": 107.9,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "chunking",
+     "reranking",
+     "passages",
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 30,
+    "answers_written": 26
+   },
+   {
+    "question": "What replaced the @root_validator decorator in Pydantic V2?",
+    "accepted": [
+     "model_validator"
+    ],
+    "answer": "I could not find this in the documents. [2]",
+    "rule": "search",
+    "seconds": 27.4,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 8
+   },
+   {
+    "question": "How do I mark a FastAPI path operation as outdated in the docs without removing it?",
+    "accepted": [
+     "deprecated"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 122.8,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "reranking": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "reranking"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 22
+   }
+  ],
+  "chunking": [
+   {
+    "question": "Which Field argument tells Pydantic which field chooses the model in a union?",
+    "accepted": [
+     "discriminator"
+    ],
+    "answer": "The `union_mode` argument tells Pydantic which field chooses the model in a union. [3]",
+    "rule": "answer",
+    "seconds": 164.1,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "matching": 0.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "matching",
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 26,
+    "answers_written": 24
+   },
+   {
+    "question": "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+    "accepted": [
+     "compute_metrics"
+    ],
+    "answer": "I could not find this in the documents. [3] [4] [5]",
+    "rule": "answer",
+    "seconds": 145.3,
+    "verdict": "parser",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "parser",
+     "chunking",
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 28,
+    "answers_written": 24
+   },
+   {
+    "question": "Which Pydantic configuration validates values when an attribute is assigned?",
+    "accepted": [
+     "validate_assignment"
+    ],
+    "answer": "`from_attributes` [4]",
+    "rule": "answer",
+    "seconds": 126.6,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 1.0,
+     "passages": 0.0,
+     "prompt": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 2.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0,
+     "prompt": 2.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 26,
+    "answers_written": 22
+   }
+  ],
+  "matching": [
+   {
+    "question": "What is the default decoding strategy in Transformers generate?",
+    "accepted": [
+     "greedy",
+     "greedy search"
+    ],
+    "answer": "I could not find this in the documents. [2]",
+    "rule": "search",
+    "seconds": 57.0,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+    "accepted": [
+     "trust_env=False",
+     "trust_env"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 5.2,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which HTTPX client option adds a common prefix to all request URLs?",
+    "accepted": [
+     "base_url"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 3.7,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which built-in exceptions should my code raise inside a Pydantic validator?",
+    "accepted": [
+     "ValueError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 107.1,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "matching": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "matching"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 22
+   },
+   {
+    "question": "Which Field argument tells Pydantic which field chooses the model in a union?",
+    "accepted": [
+     "discriminator"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 33.0,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 1.0,
+     "chunking": 1.0,
+     "matching": 2.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 13,
+    "answers_written": 6
+   },
+   {
+    "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+    "accepted": [
+     "raise_for_status"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 45.0,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "matching"
+    ],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 6
+   },
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 21.2,
+    "verdict": null,
+    "stage": null,
+    "kind": "not sure",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [],
+    "samples": 2,
+    "replays": 10,
+    "answers_written": 4
+   },
+   {
+    "question": "Into which package was BaseSettings moved in Pydantic V2?",
+    "accepted": [
+     "pydantic-settings"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 28.4,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which HTTPX transport returns fake responses for tests?",
+    "accepted": [
+     "MockTransport"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 3.1,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "What is the default maximum number of connections in the HTTPX pool?",
+    "accepted": [
+     "100"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 4.8,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   }
+  ],
+  "reranking": [
+   {
+    "question": "Which HTTPX client option adds a common prefix to all request URLs?",
+    "accepted": [
+     "base_url"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "search",
+    "seconds": 6.4,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 2
+   },
+   {
+    "question": "Which built-in exceptions should my code raise inside a Pydantic validator?",
+    "accepted": [
+     "ValueError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 52.9,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "evidence": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "reranking",
+     "evidence"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 8
+   },
+   {
+    "question": "Which Pydantic validators run before its own internal parsing of the value?",
+    "accepted": [
+     "Before",
+     "mode='before'"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 57.3,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "reranking": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "reranking"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 10
+   },
+   {
+    "question": "Which Pydantic decorator customises how one field is serialized?",
+    "accepted": [
+     "field_serializer"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 10.7,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 2
+   },
+   {
+    "question": "Which FastAPI method adds the routes of an APIRouter to the main app?",
+    "accepted": [
+     "include_router"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 6.9,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which Field argument tells Pydantic which field chooses the model in a union?",
+    "accepted": [
+     "discriminator"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 61.9,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "evidence": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "reranking",
+     "evidence"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 10
+   },
+   {
+    "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+    "accepted": [
+     "raise_for_status"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 7.9,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 7.8,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 2
+   },
+   {
+    "question": "Which HTTPX transport returns fake responses for tests?",
+    "accepted": [
+     "MockTransport"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 13.6,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {
+     "reranking": 1.0,
+     "evidence": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 2.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 3
+   },
+   {
+    "question": "What is the default maximum number of connections in the HTTPX pool?",
+    "accepted": [
+     "100"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 5.7,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   }
+  ],
+  "passages": [
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "DataCollatorForTokenClassification [2]",
+    "rule": "answer",
+    "seconds": 56.8,
+    "verdict": "chunking",
+    "stage": "document",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "chunking",
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 14
+   },
+   {
+    "question": "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+    "accepted": [
+     "RootModel"
+    ],
+    "answer": "ResponseDataT [1]",
+    "rule": "search",
+    "seconds": 85.0,
+    "verdict": "passages",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "passages": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 2.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 20
+   },
+   {
+    "question": "Which training argument saves memory by recomputing activations?",
+    "accepted": [
+     "gradient_checkpointing"
+    ],
+    "answer": "Gradient checkpointing [2].",
+    "rule": "search",
+    "seconds": 29.2,
+    "verdict": "passages",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 1.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 2.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "passages"
+    ],
+    "samples": 2,
+    "replays": 13,
+    "answers_written": 11
+   },
+   {
+    "question": "What replaced the @root_validator decorator in Pydantic V2?",
+    "accepted": [
+     "model_validator"
+    ],
+    "answer": "I could not find this in the documents. [1]",
+    "rule": "search",
+    "seconds": 63.7,
+    "verdict": "reranking",
+    "stage": "search",
+    "kind": "one of several",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "reranking": 0.0,
+     "passages": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 1.0,
+     "passages": 1.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "reranking",
+     "passages"
+    ],
+    "samples": 4,
+    "replays": 24,
+    "answers_written": 18
+   }
+  ],
+  "prompt": [
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "Sure! Let's talk about the general ideas behind dynamically padding batches for text classification in the Transformers framework.\n\n### General Ideas\n\nWhen working with text classification tasks, it's common to have sentences of varying lengths. To efficiently process these sentences, the Transformers library provides a data collator called `DataCollatorForTokenClassification`. This collator dynamically pads sentences within a batch to the longest length in that batch, rather than padding all sentences to a fixed maximum length. This approach is more memory-efficient and faster, especially when dealing with large datasets.\n\n### History Behind Dynamic Padding\n\nThe concept of dynamic padding has its roots in the need to efficiently process batches of data in machine learning models. Early approaches often padded all sequences to the maximum length in the dataset, which could lead to significant memory waste and slower",
+    "rule": "answer",
+    "seconds": 503.0,
+    "verdict": "prompt",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.5,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 0.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.5,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "prompt"
+    ],
+    "samples": 4,
+    "replays": 20,
+    "answers_written": 18
+   },
+   {
+    "question": "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+    "accepted": [
+     "RootModel"
+    ],
+    "answer": "When you're working with Pydantic models and want to create a model whose value is a single type (like a string or an integer), you typically use the `BaseModel` class. This class is the foundation for Pydantic models and is used when you don't need any special type handling or custom root types.\n\n### General Ideas and History\n\nIn the early days of Pydantic, models often used a `__root__` field to handle single-value models. This field allowed you to wrap a single value in a model, which was useful for JSON serialization and deserialization. However, this approach had some limitations and could lead to confusion, especially when dealing with lists or other collections.\n\n### Transition to `BaseModel`\n\nAs Pydantic evolved, the `BaseModel`",
+    "rule": "answer",
+    "seconds": 631.5,
+    "verdict": "matching",
+    "stage": "search",
+    "kind": "one cause",
+    "before": 0.25,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.75,
+     "matching": 0.5,
+     "reranking": 0.5,
+     "passages": 0.0,
+     "prompt": 0.75,
+     "sampling": -0.25,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 1.0,
+     "reranking": 0.0,
+     "prompt": 0.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.5,
+     "chunking": 0.75,
+     "matching": 1.5,
+     "reranking": 0.5,
+     "passages": 0.0,
+     "prompt": 0.75,
+     "sampling": -0.25,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "matching"
+    ],
+    "samples": 4,
+    "replays": 29,
+    "answers_written": 27
+   },
+   {
+    "question": "Which training argument saves memory by recomputing activations?",
+    "accepted": [
+     "gradient_checkpointing"
+    ],
+    "answer": "Sure! Let's talk about the general idea behind saving memory by recomputing activations during training.\n\n### General Idea\n\nWhen training deep neural networks, especially those with many layers, the model can consume a lot of memory. This is because the model needs to store intermediate results (activations) during the forward pass to use in the backward pass for gradient computation. As the model gets deeper or the batch size and sequence length increase, the memory required for these activations can become prohibitive.\n\nTo address this, a technique called **gradient checkpointing** was developed. The basic idea is to trade some computation for memory by recomputing certain activations during the backward pass instead of storing them. This way, the model can reduce its memory usage without significantly impacting the training process.\n\n### History Behind Gradient Check",
+    "rule": "answer",
+    "seconds": 147.1,
+    "verdict": "prompt",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 1.0,
+     "sampling": 0.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "prompt"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "What replaced the @root_validator decorator in Pydantic V2?",
+    "accepted": [
+     "model_validator"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 492.8,
+    "verdict": null,
+    "stage": null,
+    "kind": "not sure",
+    "before": 0.75,
+    "enough": {
+     "parser": -0.25,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.0,
+     "prompt": 0.25,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": 1.0,
+    "score": {
+     "parser": -0.25,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.25,
+     "passages": 0.0,
+     "prompt": 0.25,
+     "sampling": 0.25,
+     "evidence": 0.0
+    },
+    "suspects": [],
+    "samples": 4,
+    "replays": 25,
+    "answers_written": 21
+   }
+  ],
+  "sampling": [
+   {
+    "question": "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+    "accepted": [
+     "trust_env=False",
+     "trust_env"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 243.8,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.5,
+     "passages": 0.5,
+     "prompt": 0.5,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "chunking": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.5,
+     "matching": 0.0,
+     "reranking": 0.5,
+     "passages": 0.5,
+     "prompt": 0.5,
+     "sampling": 2.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 15,
+    "answers_written": 13
+   },
+   {
+    "question": "Which HTTPX client option adds a common prefix to all request URLs?",
+    "accepted": [
+     "base_url"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 480.8,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.5,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.25,
+     "matching": 0.25,
+     "reranking": -0.25,
+     "passages": -0.25,
+     "prompt": 0.0,
+     "sampling": 0.5,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.25,
+     "matching": 0.25,
+     "reranking": -0.25,
+     "passages": -0.25,
+     "prompt": 0.0,
+     "sampling": 0.5,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 4,
+    "replays": 22,
+    "answers_written": 20
+   },
+   {
+    "question": "Which built-in exceptions should my code raise inside a Pydantic validator?",
+    "accepted": [
+     "ValueError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 254.6,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which Pydantic validators run before its own internal parsing of the value?",
+    "accepted": [
+     "Before",
+     "mode='before'"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 235.3,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which FastAPI method adds the routes of an APIRouter to the main app?",
+    "accepted": [
+     "include_router"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 287.4,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "sampling": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 2.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 10
+   },
+   {
+    "question": "Which Field argument tells Pydantic which field chooses the model in a union?",
+    "accepted": [
+     "discriminator"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 324.0,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "parser": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.5,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 2.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 13,
+    "answers_written": 12
+   },
+   {
+    "question": "Which Pydantic method returns the JSON schema of a model?",
+    "accepted": [
+     "model_json_schema"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 265.6,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {
+     "prompt": 0.0,
+     "sampling": 0.5
+    },
+    "everything": 1.0,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.5,
+     "sampling": 1.5,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 12,
+    "answers_written": 11
+   },
+   {
+    "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+    "accepted": [
+     "raise_for_status"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 217.9,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 8
+   },
+   {
+    "question": "Which Transformers class configures bitsandbytes quantization?",
+    "accepted": [
+     "BitsAndBytesConfig"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 186.8,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 1.0,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 7
+   },
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "answer",
+    "seconds": 445.8,
+    "verdict": "sampling",
+    "stage": "answer",
+    "kind": "one cause",
+    "before": 0.25,
+    "enough": {
+     "parser": -0.25,
+     "chunking": 0.25,
+     "matching": -0.25,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.25,
+     "sampling": 0.75,
+     "evidence": 0.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": -0.25,
+     "chunking": 0.25,
+     "matching": -0.25,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.25,
+     "sampling": 0.75,
+     "evidence": 0.0
+    },
+    "suspects": [
+     "sampling"
+    ],
+    "samples": 4,
+    "replays": 18,
+    "answers_written": 16
+   }
+  ],
+  "evidence": [
+   {
+    "question": "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+    "accepted": [
+     "trust_env=False",
+     "trust_env"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 8.6,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which HTTPX client option adds a common prefix to all request URLs?",
+    "accepted": [
+     "base_url"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 2.8,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which built-in exceptions should my code raise inside a Pydantic validator?",
+    "accepted": [
+     "ValueError"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 6.3,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which Pydantic validators run before its own internal parsing of the value?",
+    "accepted": [
+     "Before",
+     "mode='before'"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 6.3,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which Pydantic decorator customises how one field is serialized?",
+    "accepted": [
+     "field_serializer"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 5.8,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which FastAPI method adds the routes of an APIRouter to the main app?",
+    "accepted": [
+     "include_router"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 7.2,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which Field argument tells Pydantic which field chooses the model in a union?",
+    "accepted": [
+     "discriminator"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 9.9,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+    "accepted": [
+     "raise_for_status"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 6.9,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which Transformers class configures bitsandbytes quantization?",
+    "accepted": [
+     "BitsAndBytesConfig"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 3.6,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   },
+   {
+    "question": "Which data collator pads batches dynamically for text classification in Transformers?",
+    "accepted": [
+     "DataCollatorWithPadding"
+    ],
+    "answer": "I could not find this in the documents.",
+    "rule": "guard",
+    "seconds": 5.4,
+    "verdict": "evidence",
+    "stage": "guard",
+    "kind": "one cause",
+    "before": 0.0,
+    "enough": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "needed": {},
+    "everything": null,
+    "score": {
+     "parser": 0.0,
+     "chunking": 0.0,
+     "matching": 0.0,
+     "reranking": 0.0,
+     "passages": 0.0,
+     "prompt": 0.0,
+     "sampling": 0.0,
+     "evidence": 1.0
+    },
+    "suspects": [
+     "evidence"
+    ],
+    "samples": 2,
+    "replays": 9,
+    "answers_written": 1
+   }
+  ]
+ },
+ "survived": {
+  "parser": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Field argument tells Pydantic which field chooses the model in a union?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Which data collator pads batches dynamically for text classification in Transformers?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which training argument saves memory by recomputing activations?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+   "Which Pydantic function creates a model class at runtime?",
+   "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+   "Which HTTPX class sends asynchronous requests?",
+   "Which HTTPX exception is raised when no connection from the pool is free in time?",
+   "Which Transformers function creates a ready-to-use inference object for a task?",
+   "Which FastAPI middleware class allows requests from other origins in a browser?",
+   "Which method streams a large response line by line in HTTPX?",
+   "Which command runs a FastAPI app in development mode with auto-reload?",
+   "Which Transformers class loads the right tokenizer for a checkpoint?",
+   "Which exception does Pydantic raise when data is not valid?",
+   "What happens to extra fields in a Pydantic model by default?",
+   "How many keep-alive connections does HTTPX allow by default?"
+  ],
+  "chunking": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which HTTPX client option adds a common prefix to all request URLs?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Which data collator pads batches dynamically for text classification in Transformers?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which Pydantic class do I use for a model whose value is a single type, replacing __root__?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which training argument saves memory by recomputing activations?",
+   "Which Transformers callback stops training when a metric no longer improves?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Pydantic function creates a model class at runtime?",
+   "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+   "Which HTTPX class sends asynchronous requests?",
+   "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+   "Which HTTPX exception is raised when no connection from the pool is free in time?",
+   "Which template engine do the FastAPI docs use for HTML pages?",
+   "Which Transformers function creates a ready-to-use inference object for a task?",
+   "Which FastAPI middleware class allows requests from other origins in a browser?",
+   "Which method streams a large response line by line in HTTPX?",
+   "Which command runs a FastAPI app in development mode with auto-reload?",
+   "Which Transformers class loads the right tokenizer for a checkpoint?",
+   "Which exception does Pydantic raise when data is not valid?",
+   "What replaced the @root_validator decorator in Pydantic V2?",
+   "How do I mark a FastAPI path operation as outdated in the docs without removing it?",
+   "What happens to extra fields in a Pydantic model by default?",
+   "How many keep-alive connections does HTTPX allow by default?"
+  ],
+  "matching": [
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which Transformers class configures bitsandbytes quantization?"
+  ],
+  "reranking": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Into which package was BaseSettings moved in Pydantic V2?"
+  ],
+  "passages": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which HTTPX client option adds a common prefix to all request URLs?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Field argument tells Pydantic which field chooses the model in a union?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which Transformers callback stops training when a metric no longer improves?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+   "Which Pydantic configuration validates values when an attribute is assigned?",
+   "Which Pydantic function creates a model class at runtime?",
+   "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+   "Which HTTPX class sends asynchronous requests?",
+   "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+   "Which HTTPX exception is raised when no connection from the pool is free in time?",
+   "Which template engine do the FastAPI docs use for HTML pages?",
+   "Which Transformers function creates a ready-to-use inference object for a task?",
+   "Which FastAPI middleware class allows requests from other origins in a browser?",
+   "Which method streams a large response line by line in HTTPX?",
+   "Which command runs a FastAPI app in development mode with auto-reload?",
+   "Which Transformers class loads the right tokenizer for a checkpoint?",
+   "Which exception does Pydantic raise when data is not valid?",
+   "How do I mark a FastAPI path operation as outdated in the docs without removing it?",
+   "What happens to extra fields in a Pydantic model by default?",
+   "How many keep-alive connections does HTTPX allow by default?"
+  ],
+  "prompt": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which HTTPX setting makes it ignore environment variables such as HTTP_PROXY?",
+   "Which HTTPX client option adds a common prefix to all request URLs?",
+   "Which built-in exceptions should my code raise inside a Pydantic validator?",
+   "Which Pydantic validators run before its own internal parsing of the value?",
+   "Which Pydantic decorator customises how one field is serialized?",
+   "Which FastAPI method adds the routes of an APIRouter to the main app?",
+   "Which Field argument tells Pydantic which field chooses the model in a union?",
+   "Which Pydantic method returns the JSON schema of a model?",
+   "Which method raises an exception for 4xx and 5xx responses in HTTPX?",
+   "Which Transformers class configures bitsandbytes quantization?",
+   "Into which package was BaseSettings moved in Pydantic V2?",
+   "Which HTTPX transport returns fake responses for tests?",
+   "What is the default maximum number of connections in the HTTPX pool?",
+   "Which Pydantic V2 method validates a JSON string directly?",
+   "Which Transformers callback stops training when a metric no longer improves?",
+   "What was allow_population_by_field_name renamed to in Pydantic V2?",
+   "Which Trainer argument receives the function that calculates accuracy in Transformers?",
+   "Which Pydantic configuration validates values when an attribute is assigned?",
+   "Which Pydantic function creates a model class at runtime?",
+   "At which URL does FastAPI serve the generated OpenAPI schema by default?",
+   "Which HTTPX class sends asynchronous requests?",
+   "Which tool helps to migrate code from Pydantic V1 to V2 automatically?",
+   "Which HTTPX exception is raised when no connection from the pool is free in time?",
+   "Which template engine do the FastAPI docs use for HTML pages?",
+   "Which Transformers function creates a ready-to-use inference object for a task?",
+   "Which FastAPI middleware class allows requests from other origins in a browser?",
+   "Which method streams a large response line by line in HTTPX?",
+   "Which command runs a FastAPI app in development mode with auto-reload?",
+   "Which Transformers class loads the right tokenizer for a checkpoint?",
+   "Which exception does Pydantic raise when data is not valid?",
+   "How do I mark a FastAPI path operation as outdated in the docs without removing it?",
+   "What happens to extra fields in a Pydantic model by default?",
+   "How many keep-alive connections does HTTPX allow by default?"
+  ],
+  "sampling": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which Pydantic decorator customises how one field is serialized?"
+  ],
+  "evidence": [
+   "What is the default decoding strategy in Transformers generate?",
+   "Which Pydantic method returns the JSON schema of a model?"
+  ]
+ },
+ "incidents": {
+  "parser": {
+   "verdict": "parser",
+   "total": {
+    "parser": 7.0,
+    "chunking": 5.0,
+    "matching": 0.0,
+    "reranking": 4.0,
+    "passages": 2.0,
+    "prompt": 4.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "chunking": {
+   "verdict": "chunking",
+   "total": {
+    "parser": 1.0,
+    "chunking": 4.0,
+    "matching": 1.0,
+    "reranking": 1.0,
+    "passages": 2.0,
+    "prompt": 3.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "matching": {
+   "verdict": "matching",
+   "total": {
+    "parser": 1.0,
+    "chunking": 3.0,
+    "matching": 10.0,
+    "reranking": 0.0,
+    "passages": 0.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "reranking": {
+   "verdict": "reranking",
+   "total": {
+    "parser": 0.0,
+    "chunking": 1.0,
+    "matching": 0.0,
+    "reranking": 10.0,
+    "passages": 0.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 4.0
+   }
+  },
+  "passages": {
+   "verdict": "passages",
+   "total": {
+    "parser": 0.0,
+    "chunking": 2.0,
+    "matching": 0.0,
+    "reranking": 4.0,
+    "passages": 6.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "prompt": {
+   "verdict": "prompt",
+   "total": {
+    "parser": 0.25,
+    "chunking": 1.25,
+    "matching": 1.5,
+    "reranking": 0.75,
+    "passages": 0.5,
+    "prompt": 3.0,
+    "sampling": 0.0,
+    "evidence": 0.0
+   }
+  },
+  "sampling": {
+   "verdict": "sampling",
+   "total": {
+    "parser": 0.75,
+    "chunking": 1.0,
+    "matching": 0.0,
+    "reranking": 0.25,
+    "passages": 0.25,
+    "prompt": 1.75,
+    "sampling": 12.75,
+    "evidence": 0.0
+   }
+  },
+  "evidence": {
+   "verdict": "evidence",
+   "total": {
+    "parser": 0.0,
+    "chunking": 0.0,
+    "matching": 0.0,
+    "reranking": 0.0,
+    "passages": 0.0,
+    "prompt": 0.0,
+    "sampling": 0.0,
+    "evidence": 10.0
+   }
+  }
+ },
+ "accuracy": {
+  "broken parser": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true
+  ],
+  "fixed parser with parser": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken chunking": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false
+  ],
+  "fixed chunking with chunking": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken matching": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true
+  ],
+  "fixed matching with matching": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken reranking": [
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "fixed reranking with reranking": [
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken passages": [
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true
+  ],
+  "fixed passages with passages": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken prompt": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "fixed prompt with prompt": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken sampling": [
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  "fixed sampling with sampling": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "broken evidence": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "fixed evidence with evidence": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "normal": [
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}
