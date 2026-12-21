@@ -119,7 +119,7 @@ class Index:
         return self.db.query_points("docs", query=query, using=using, limit=limit, with_payload=True).points
 
 
-@lru_cache(8)
+@lru_cache(None)  # a closed index keeps its lock, so none is ever dropped
 def _index(parser, chunker, chunk_words):
     from .config import Config
     return Index(Config(parser=parser, chunker=chunker, chunk_words=chunk_words))
