@@ -14,7 +14,7 @@ flowchart LR
     S & R & L & F -.-> B[Black box record] -.-> P[Exact replay]
 ```
 
-## Results
+## The RAG system under test
 
 | Test on questions not used for tuning | Result |
 |---|---|
