@@ -4,7 +4,7 @@ Finding the component behind a wrong answer with counterfactual replay.
 
 When a chatbot over your documents gives a wrong answer, which part is to blame: the document parsing, the search or the language model? This project answers that by replaying the same question with one part swapped at a time.
 
-**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show. **Website:** [rupesh1285.github.io/rag-fault-localization](https://rupesh1285.github.io/rag-fault-localization/) replays all 117 recorded investigations step by step, with the evidence behind each verdict and a sampling lab.
+**Status:** the RAG system and the detective work and are measured, including harder tests and the limits they show. **Website:** [rupesh1285.github.io/rag-fault-localization](https://rupesh1285.github.io/rag-fault-localization/) lets you break a part and find it on a 3D model, walks through one real investigation, and holds all 117 recorded cases with the evidence behind each verdict.
 
 ```mermaid
 flowchart LR
@@ -82,6 +82,18 @@ The questions are in [questions/](questions). They were written with an AI assis
 | `rag/suspects.py`, `rag/detective.py` | Suspects, replacement parts, known faults; the replay investigation |
 | `scripts/hard.py`, `scripts/real.py` | Two faults at once, mild faults, the system's own wrong answers |
 | `scripts/check_spares.py`, `scripts/experiment.py` | Checks the replacement parts; runs the detective test and proves each fix |
+
+## Website
+
+The site is in `site/` (React, Three.js, Vite) and its build goes to `docs/`, which GitHub Pages and Vercel serve as it is. Build before you push. Its numbers come from `reports/` through `scripts/site_data.py`; the scores in the sampling section are an example.
+
+```powershell
+python -m scripts.site_data
+cd site
+npm install
+npm run dev
+npm run build
+```
 
 ## Run it
 

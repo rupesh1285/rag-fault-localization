@@ -1,139 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAG Fault Localization</title>
-<meta name="description" content="Break any component of a RAG system and watch counterfactual replay find it. 117 recorded investigations, measured on untouched questions.">
-<meta name="theme-color" content="#06222e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
-</head>
-<body>
-<header class="nav">
-  <a class="brand" href="#top" aria-label="RAG Fault Localization, top">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8"/><circle class="dot" cx="16" cy="16" r="3.2"/></svg>
-    <span>RAG Fault Localization</span>
-  </a>
-  <nav class="links">
-    <a href="#lab">Try it</a>
-    <a href="#cases">Real cases</a>
-    <a href="#results">Results</a>
-    <a href="#sampling">Sampling</a>
-    <a class="git" href="https://github.com/rupesh1285/rag-fault-localization">GitHub</a>
-  </nav>
-</header>
-
-<main id="top">
-<section class="hero band" id="lab">
-  <div class="hero-text">
-    <h1>Find the component behind a wrong RAG answer.</h1>
-    <p class="lede">Break any part of the pipeline. Questions start coming out wrong. Then press <b>Localize</b>: the detective swaps one component at a time for a tested spare and watches when the answers come back.</p>
-    <div class="controls">
-      <button id="localize" class="go" type="button">Localize the fault</button>
-      <button id="heal" class="ghost" type="button">Repair all</button>
-    </div>
-    <p class="hint" id="hint">Click a component to break it.</p>
-  </div>
-  <figure class="machine">
-    <canvas id="machine" aria-label="Interactive RAG pipeline. Use the buttons below it to break a component."></canvas>
-    <div class="breakers" id="breakers" role="group" aria-label="Break a component"></div>
-    <div class="meter-row">
-      <div><span>Answers right</span><b id="right-rate">100%</b></div>
-      <div><span>State</span><b id="state">Healthy</b></div>
-      <div class="wide"><span>Measured for this fault</span><b id="measured">Pick a component</b></div>
-    </div>
-  </figure>
-</section>
-
-<section class="band finding" id="results">
-  <h2>It names the exact broken component in 81% of cases, and the right stage in 86%.</h2>
-  <p class="sub">One run on 81 questions never used for tuning. Eight faults were injected one at a time, so the true cause was known; 58 wrong answers were investigated.</p>
-  <div class="figures">
-    <div><b>81%</b><span>exact component, 47 of 58</span></div>
-    <div><b>86%</b><span>right stage; a rule without replays gets 64%</span></div>
-    <div><b>95%</b><span>right when it names one clear cause, 39 of 41</span></div>
-    <div><b>50→90%</b><span>other questions right after applying its fix</span></div>
-  </div>
-  <div class="compare">
-    <div class="col">
-      <h3>Right pipeline stage</h3>
-      <div class="row"><span>Replay detective</span><i style="--w:86.2%"></i><b>86%</b></div>
-      <div class="row muted"><span>Rule, no replays</span><i style="--w:63.8%"></i><b>64%</b></div>
-      <p class="fine">Detective right where the rule was wrong in 17 cases, the reverse in 4 (sign test p = 0.007).</p>
-    </div>
-    <div class="col">
-      <h3>First suspect was the broken component</h3>
-      <div id="per-fault"></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="cases">
-  <h2>Replay a real investigation</h2>
-  <p class="sub">Every case below was recorded on a laptop GPU. Choose one: both questions are asked for each component, in the order they were measured.</p>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="desk">
-    <div class="picker">
-      <input id="find" type="search" placeholder="Search 117 questions" aria-label="Search questions">
-      <ul id="list"></ul>
-    </div>
-    <article class="file">
-      <p class="group" id="c-group"></p>
-      <h3 id="c-question"></h3>
-      <div class="qa">
-        <div><span>Expected</span><p id="c-expected"></p></div>
-        <div><span>System said</span><p id="c-answer" class="bad"></p></div>
-        <div><span>Ground truth</span><p id="c-truth"></p></div>
-      </div>
-      <div class="ev-head"><span>Component</span><span>Enough: swap only this</span><span>Needed: swap all but this</span></div>
-      <div id="evidence"></div>
-      <div class="verdict" id="verdict">
-        <div class="stamp" id="stamp"></div>
-        <div><p class="named" id="v-named"></p><p class="meta" id="v-meta"></p></div>
-        <button id="run" class="ghost" type="button">Replay again</button>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="band sampling" id="sampling">
-  <h2>Sampling is one of the suspects. Here is what it does.</h2>
-  <p class="sub">Next word after <code>…set its default to</code>. The project's own sampler applies these steps in this order; the scores are an example.</p>
-  <div class="lab">
-    <div class="knobs">
-      <label for="t">Temperature <output id="t-out"></output></label><input id="t" type="range" min="0" max="2" step="0.05" value="0.7">
-      <label for="k">Top-k <output id="k-out"></output></label><input id="k" type="range" min="0" max="8" step="1" value="0">
-      <label for="p">Top-p <output id="p-out"></output></label><input id="p" type="range" min="0.05" max="1" step="0.05" value="1">
-      <div class="presets"><button data-preset="0,0,1" type="button">Greedy</button><button data-preset="0.2,0,0.9" type="button">This system</button><button data-preset="2,0,1" type="button">Fault: T 2.0</button></div>
-      <button id="draw" class="go" type="button">Sample 40 words</button>
-    </div>
-    <div>
-      <div id="bars"></div>
-      <p class="drawn" id="drawn" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-<section class="band limits" id="limits">
-  <h2>Where it fails, measured the same way</h2>
-  <div class="lim">
-    <div><b>2 of 10</b><p>On the system's own mistakes, labelled by hand before the run, it agreed on the stage only twice. It finds a change that fixes the answer, not always the part that broke.</p></div>
-    <div><b>1 of 24</b><p>With two faults at once it found both only once. It names the stronger fault and misses the second.</p></div>
-    <div><b>Same symptom</b><p>One passage instead of five and a broken reranker both hide the right passage. From one answer they cannot be told apart, so it names both.</p></div>
-  </div>
-</section>
-</main>
-
-<footer class="band foot">
-  <div>
-    <p class="brand-line">RAG Fault Localization</p>
-    <p>Built by Rupesh Agarwal. Qwen2.5-7B in 4-bit with its own sampler and KV-cache decoding, OpenVINO on a laptop GPU, Qdrant hybrid search, bge-small embeddings, a MiniLM reranker and guardrails. No online API.</p>
-  </div>
-  <a class="go" href="https://github.com/rupesh1285/rag-fault-localization">Read the code</a>
-</footer>
-<script src="app.js?v=9"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG Fault Localization</title>
+    <meta name="description" content="A document chatbot is a chain of eight parts. When it answers wrong, this swaps them one at a time until it finds the part that broke. 117 recorded investigations." />
+    <meta name="theme-color" content="#ffbe1a" />
+    <meta property="og:title" content="RAG Fault Localization" />
+    <meta property="og:description" content="Which part broke? Swap one part of the chatbot at a time and find out." />
+    <meta property="og:image" content="https://rupesh1285.github.io/rag-fault-localization/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <script type="module" crossorigin src="./assets/index-qMyhDqk8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CekKxdjQ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This page needs JavaScript. The results are also in the README at github.com/rupesh1285/rag-fault-localization.</noscript>
+  </body>
 </html>

@@ -6,3 +6,4 @@ data/
 prototype/data/
 runs/
 *.tmp
+node_modules/
