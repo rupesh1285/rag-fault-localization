@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { count, FINAL, PARTS, PROOF, REPO } from "../data";
 import { stage } from "../stage";
+import Mark from "./Mark";
 import { Cube, Snap, Stretch, Wave } from "./type";
 
 export type Bench = { fault: number; state: "healthy" | "broken" | "searching" | "found"; trying: number };
@@ -22,7 +23,7 @@ export default function Hero({ bench, onBreak, onFind }: { bench: Bench; onBreak
       onPointerMove={(e) => { if (from.current !== null) { stage.spin += (e.clientY - from.current) * 0.006; from.current = e.clientY; } }}
       onPointerUp={() => { from.current = null; }} onPointerLeave={() => { from.current = null; }}>
       <header className="top">
-        <a href="#top" className="name">RAG Fault Localization</a>
+        <Mark bench={bench} />
         <nav aria-label="Main">
           <Wave href="#results">Results</Wave>
           <Wave href="#cases">Cases</Wave>

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#ffbe1a"/><path fill="#0c2b22" d="M5 4h22v6H5zM5 22h22v6H5z"/><path fill="#ff5a2e" d="m4 13 22-2 .6 6-22 2z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <!-- The drum from the end: eight parts around an axle, one out of place. Same shape as src/parts/Mark.tsx -->
+  <rect x="-32" y="-32" width="64" height="64" rx="14" fill="#ffbe1a"/>
+  <g transform="translate(-3 3) scale(1.1)" fill="#0c2b22"><circle r="4.8"/>
+    <path transform="rotate(0)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path transform="rotate(90)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path transform="rotate(135)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path transform="rotate(180)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path transform="rotate(225)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path transform="rotate(270)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path transform="rotate(315)" d="M-7.1-21H7.1L3.3-11.6H-3.3Z"/>
+    <path fill="#ff5a2e" transform="rotate(45) translate(1.5 -7.5) rotate(12 0 -16.3)" d="M-7.8-21.4H7.8L3.8-11.2H-3.8Z"/>
+  </g>
+</svg>
