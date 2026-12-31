@@ -7,3 +7,6 @@ prototype/data/
 runs/
 *.tmp
 node_modules/
+
+.vercel
+.env*
