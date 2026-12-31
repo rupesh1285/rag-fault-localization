@@ -47,7 +47,7 @@ export default function Story() {
   useEffect(() => () => { stage.enter = 0; }, []);
   return (
     <section className="story" id="method" ref={ref} style={{ height: `${LAST * 62 + 100}svh` }}>
-      <div className="story-in">
+      <div className="story-in" ref={(el) => { stage.storyText = el; }}>
         <div className="slip">
           <p className="q">{STORY.question}</p>
           <dl>

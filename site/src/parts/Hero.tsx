@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { count, PARTS, PROOF, REPO } from "../data";
+import { count, FINAL, PARTS, PROOF, REPO } from "../data";
 import { stage } from "../stage";
 import { Cube, Snap, Stretch, Wave } from "./type";
 
@@ -29,9 +29,13 @@ export default function Hero({ bench, onBreak, onFind }: { bench: Bench; onBreak
           <Wave href={REPO}>Code</Wave>
         </nav>
       </header>
-      <div className="hero-say">
+      <div className="hero-say" ref={(el) => { stage.heroText = el; }}>
         <Stretch as="h1" lines={["Which", "part", <Snap key="s" word="broke?" />]} />
         <p className="lede">A document chatbot is a chain of eight parts. When it answers wrong, this swaps them one at a time until it finds the one to blame.</p>
+        <div className="got">
+          <p>Finds the broken stage in <b>{FINAL.ours} of {FINAL.of}</b> test cases ({Math.round(FINAL.ours / FINAL.of * 100)}%). A simple rule finds {FINAL.rule} (p{"\u00a0=\u00a0"}0.007).</p>
+          <Cube href="#results" face="See results" back="Case by case" />
+        </div>
       </div>
       <div className="slot" ref={(el) => { stage.slot = el; }} />
       <div className="bench">

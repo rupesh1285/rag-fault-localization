@@ -10,10 +10,21 @@ export const stage = {
   swapped: -1, // hero: part showing its spare
   bits: NORMAL, // one character per question ball, "1" is a right answer
   slot: null as HTMLElement | null, // hero on narrow screens: the gap in the page the drum stands in
+  heroText: null as HTMLElement | null, // the words the drum has to stay clear of, in the hero
+  storyText: null as HTMLElement | null, // and in the story
   spin: 0, // hero: extra turn from dragging, in radians
 };
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Same condition as the stacked layout in styles.css. */
+export const stacked = matchMedia("(max-width: 900px), (max-aspect-ratio: 1)");
+/** A phone held sideways: the story goes back to text on the left, drum on the right. */
+export const low = matchMedia("(max-height: 520px) and (min-aspect-ratio: 3/2)");
+/** Right edge, in pixels, of the text inside the matching elements. Letters widened by the mouse are left out. */
+export function textEdge(root: HTMLElement | null, match: string) {
+  const range = document.createRange();
+  return Math.max(0, ...[...(root?.querySelectorAll<HTMLElement>(match) ?? [])].filter((el) => !el.style.fontStretch).map((el) => { range.selectNodeContents(el); return range.getBoundingClientRect().right; }));
+}
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const ramp = (v: number, a: number, b: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const STEP = (Math.PI * 2) / PARTS.length;

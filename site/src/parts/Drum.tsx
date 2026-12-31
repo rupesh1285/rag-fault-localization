@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { PARTS } from "../data";
-import { calm, clamp, ramp, stage, STEP } from "../stage";
+import { calm, clamp, low, ramp, stacked, stage, STEP, textEdge } from "../stage";
 import { TRUE_PART, SECOND, turnAt } from "./storySteps";
 
 const GREEN = "#0c2b22", MOSS = "#1d5a45", MILK = "#f3f6ee", BLUSH = "#ffb3cd", FAULT = "#ff5a2e", MARIGOLD = "#ffbe1a";
@@ -36,7 +36,7 @@ function Machine({ onPick }: { onPick: (i: number) => void }) {
   const { viewport, scene, gl } = useThree();
   const all = useRef<THREE.Group>(null), wall = useRef<THREE.Mesh>(null), drum = useRef<THREE.Group>(null), ring = useRef<THREE.InstancedMesh>(null);
   const plates = useRef<(THREE.Group | null)[]>([]);
-  const now = useRef({ turn: 0.6, idle: 0, flips: PARTS.map(() => 0), breaks: PARTS.map(() => 0), balls: 1, px: 0, py: 0 });
+  const now = useRef({ turn: 0.6, idle: 0, flips: PARTS.map(() => 0), breaks: PARTS.map(() => 0), balls: 1, px: 0, py: 0, frame: 0, heroTo: 0, heroEdge: 0, taleTo: 0, taleEdge: 0, roof: 0, floor: innerHeight });
 
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl), env = pmrem.fromScene(new RoomEnvironment(), 0.04);
@@ -56,14 +56,27 @@ function Machine({ onPick }: { onPick: (i: number) => void }) {
 
   useFrame((state, dtRaw) => {
     const dt = Math.min(dtRaw, 0.05), n = now.current, t = calm ? 0 : state.clock.elapsedTime;
-    const enter = stage.enter, story = enter > 0.35, wide = viewport.aspect > 1;
+    const enter = stage.enter, story = enter > 0.35, wide = !stacked.matches, side = wide || low.matches;
 
-    // where the drum stands: right of the hero text, then in the middle of the story
+    // where the drum stands: right of the text, in the hero and in the story, as large as the room allows
     const vw = viewport.width, vh = viewport.height;
+    if (n.frame++ % 15 === 0) {
+      n.heroTo = textEdge(stage.heroText, ".l, .lede, .got p, .got .cube");
+      n.taleTo = textEdge(stage.storyText, ".slip, .say");
+      const get = (q: string) => stage.storyText?.querySelector<HTMLElement>(q), slip = get(".slip"), under = get(side ? ".tally" : ".say");
+      n.roof = side || !slip ? 0 : slip.offsetTop + slip.offsetHeight; n.floor = under?.offsetTop ?? innerHeight;
+    }
+    n.heroEdge = calm || !n.heroEdge ? n.heroTo : damp(n.heroEdge, n.heroTo, 4, dt); n.taleEdge = calm || !n.taleEdge ? n.taleTo : damp(n.taleEdge, n.taleTo, 4, dt);
+    // left and right: how far the drum reaches from its middle at size 1, as seen by the camera
+    const beside = (edge: number, x: number, most: number, left: number, right: number) => {
+      const from = ((edge + 18) / innerWidth - 0.5) * vw, s = Math.min(most, (vw / 2 - from) / (left + right));
+      return { x: Math.max(x, from + left * s), s };
+    };
     let gap = 0;
     if (!wide && stage.slot) { const b = stage.slot.getBoundingClientRect(); gap = (0.5 - (b.top + b.height / 2) / innerHeight) * vh; }
-    const hero = wide ? { x: vw * 0.245, y: 0.1, s: Math.min(1.12, vw / 13), ry: -0.42, rz: 0.16 } : { x: vw * 0.06, y: gap, s: Math.min(vw / 6.5, vh / 7.5), ry: -0.36, rz: 0.14 };
-    const tale = wide ? { x: vw * 0.17, y: 0.15, s: Math.min(1.3, vw / 10.8), ry: -0.2, rz: 0.05 } : { x: 0, y: vh * 0.095, s: Math.min(vw / 6.1, (vh * 0.3) / 4.5), ry: -0.16, rz: 0.05 };
+    const room = Math.max(0.2, (n.floor - n.roof) / innerHeight) * vh, middle = (0.5 - (n.floor + n.roof) / 2 / innerHeight) * vh; // free height in the story
+    const hero = wide ? { ...beside(n.heroEdge, vw * 0.245, 1.12, 3.8, 2.75), y: 0.1, ry: -0.42, rz: 0.16 } : { x: vw * 0.06, y: gap, s: Math.min(vw / 6.5, vh / 7.5), ry: -0.36, rz: 0.14 };
+    const tale = side ? { ...beside(n.taleEdge, vw * 0.17, Math.min(1.3, room / 5.3), 3.55, 2.5), y: middle, ry: -0.2, rz: 0.05 } : { x: 0, y: middle, s: Math.min(vw / 6.1, room / 5.2), ry: -0.16, rz: 0.05 };
     const e = ramp(enter, 0.15, 0.95), mix = (a: number, b: number) => a + (b - a) * e;
     const g = all.current!;
     wall.current!.visible = wide; // on a phone the shadow would fall behind the buttons

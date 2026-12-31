@@ -30,6 +30,11 @@ export const stageOf = (p: PartId) => data.suspects[p];
 export const count = (bits: string) => [...bits].filter((b) => b === "1").length;
 
 export const GROUPS = ["One known fault", "Two faults at once", "Mild fault", "The system's own mistake"];
+/** The final test: one known fault at a time, questions not used for tuning. */
+export const FINAL = (() => {
+  const all = CASES.filter((c) => c.group === GROUPS[0]), right = (k: "stage" | "rule") => all.filter((c) => c[k] === stageOf(c.truth[0])).length;
+  return { of: all.length, ours: right("stage"), rule: right("rule") };
+})();
 export const named = (c: Case): PartId[] => c.blamed ?? c.suspects ?? [];
 
 export type Mark = "ok" | "some" | "no";
